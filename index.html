@@ -971,6 +971,21 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 .ds-live{background:#e0f2e9;color:#2e7d52}
 .ds-beta{background:var(--blue-lt);color:var(--blue)}
 
+/* ─── CONTACT SHAKE ─── */
+@keyframes contactShake{
+  0%  {transform:translateX(0) rotate(0deg)}
+  15% {transform:translateX(-3px) rotate(-4deg)}
+  30% {transform:translateX(3px) rotate(3deg)}
+  45% {transform:translateX(-3px) rotate(-3deg)}
+  60% {transform:translateX(2px) rotate(2deg)}
+  75% {transform:translateX(-2px) rotate(-1deg)}
+  90% {transform:translateX(1px) rotate(1deg)}
+  100%{transform:translateX(0) rotate(0deg)}
+}
+.contact-shake{
+  animation:contactShake 0.55s cubic-bezier(.36,.07,.19,.97) both;
+}
+
 /* ─── BACK TO TOP ─── */
 .back-to-top{
   position:fixed;
@@ -1666,7 +1681,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
           Blog
         </a>
-        <a href="mailto:ritesh@cse.iitkgp.ac.in" class="topbar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>Contact</a>
+        <a href="mailto:ritesh@cse.iitkgp.ac.in" class="topbar-link" id="contactTopbarLink"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>Contact</a>
       </div>
     </div>
 
@@ -2295,6 +2310,27 @@ function playSoftWhoosh() {
   });
 })();
 
+// ─── NOTIFY ME → CONTACT SHAKE ───
+(function(){
+  const contactBtn = document.getElementById('contactTopbarLink');
+  if (!contactBtn) return;
+  document.querySelectorAll('.demo-link').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      if (window.innerWidth <= 860) {
+        window.location.href = 'mailto:ritesh@cse.iitkgp.ac.in';
+      } else {
+        contactBtn.classList.remove('contact-shake');
+        void contactBtn.offsetWidth;
+        contactBtn.classList.add('contact-shake');
+        contactBtn.addEventListener('animationend', function(){
+          contactBtn.classList.remove('contact-shake');
+        }, {once: true});
+      }
+    });
+  });
+})();
+
 // ─── MOBILE SIDEBAR DRAWER ───
 (function() {
   const btn = document.getElementById('hamburgerBtn');
@@ -2505,7 +2541,9 @@ function playSoftWhoosh() {
 })();
 
 
+
 </script>
+
 
 
 <script>(function(){let tip=document.createElement("div");tip.id="globalSponsorTooltip";Object.assign(tip.style,{position:"fixed",padding:"6px 10px",background:"rgba(0,0,0,.85)",color:"#fff",borderRadius:"6px",fontSize:"13px",pointerEvents:"none",zIndex:99999,opacity:0,transition:"opacity .2s"});document.body.appendChild(tip);let t;function show(item){clearTimeout(t);let n=item.getAttribute('data-name')||item.querySelector('img')?.alt||'';if(!n)return;tip.textContent=n;let r=item.getBoundingClientRect();tip.style.left=(r.left+r.width/2-tip.offsetWidth/2)+'px';tip.style.top=(r.top-30)+'px';tip.style.opacity=1;t=setTimeout(()=>tip.style.opacity=0,2500);}document.addEventListener('mouseover',e=>{let it=e.target.closest('.sponsor-item');if(it)show(it);});document.addEventListener('click',e=>{let it=e.target.closest('.sponsor-item');if(it){e.stopPropagation();show(it);}});const mo=new MutationObserver(()=>{document.querySelectorAll('.sponsor-item').forEach(it=>{if(!it.dataset.name){let a=it.querySelector('img')?.alt;if(a)it.dataset.name=a;}})});mo.observe(document.body,{childList:true,subtree:true});})();</script></body>
