@@ -2724,21 +2724,13 @@ function playSoftWhoosh() {
     });
   }
 
-  // ── Triple-tap / triple-click trigger on topbar ────────
-  let tapCount = 0, tapTimer = null;
-  const topbar = document.querySelector('.topbar');
-  if(topbar) {
-    topbar.addEventListener('click', () => {
-      tapCount++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => { tapCount = 0; }, 500);
-      if(tapCount >= 3) {
-        tapCount = 0;
-        clearTimeout(tapTimer);
-        if(!running) runSequence();
-      }
-    });
-  }
+  // First appearance: 5s after load
+  setTimeout(runSequence, 5000);
+
+  // Random re-appearances: check every 45s, ~8% chance each time
+  setInterval(() => {
+    if (!running && Math.random() < 0.08) runSequence();
+  }, 45000);
 
 })();
 </script>
