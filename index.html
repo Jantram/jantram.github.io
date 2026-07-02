@@ -971,21 +971,6 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 .ds-live{background:#e0f2e9;color:#2e7d52}
 .ds-beta{background:var(--blue-lt);color:var(--blue)}
 
-/* ─── CONTACT SHAKE ─── */
-@keyframes contactShake{
-  0%  {transform:translateX(0) rotate(0deg)}
-  15% {transform:translateX(-3px) rotate(-4deg)}
-  30% {transform:translateX(3px) rotate(3deg)}
-  45% {transform:translateX(-3px) rotate(-3deg)}
-  60% {transform:translateX(2px) rotate(2deg)}
-  75% {transform:translateX(-2px) rotate(-1deg)}
-  90% {transform:translateX(1px) rotate(1deg)}
-  100%{transform:translateX(0) rotate(0deg)}
-}
-.contact-shake{
-  animation:contactShake 0.55s cubic-bezier(.36,.07,.19,.97) both;
-}
-
 /* ─── BACK TO TOP ─── */
 .back-to-top{
   position:fixed;
@@ -1840,7 +1825,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
               <p class="demo-desc">Inspect multi-step reasoning chains produced by sandboxed local agents using structured querying. Upload a task trace and explore decision points, tool calls, and backtracking behavior interactively.</p>
               <div class="demo-footer">
                 <span class="demo-status ds-soon">Coming soon</span>
-                <a href="#" class="demo-link">Notify me <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                <a href="mailto:ritesh@cse.iitkgp.ac.in" class="demo-link">Notify me <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
               </div>
             </div>
           </div>
@@ -1857,7 +1842,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
               <p class="demo-desc">Interactive playground to test the robustness of multi-agent communication channels.</p>
               <div class="demo-footer">
                 <span class="demo-status ds-soon">Coming soon</span>
-                <a href="#" class="demo-link">Notify me <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                <a href="mailto:ritesh@cse.iitkgp.ac.in" class="demo-link">Notify me <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
               </div>
             </div>
           </div>
@@ -2310,45 +2295,7 @@ function playSoftWhoosh() {
   });
 })();
 
-// ─── NOTIFY ME → SCROLL TO TOP + CONTACT SHAKE ───
-(function(){
-  const contactBtn = document.getElementById('contactTopbarLink');
-  if (!contactBtn) return;
 
-  function doShake() {
-    contactBtn.classList.remove('contact-shake');
-    void contactBtn.offsetWidth;
-    contactBtn.classList.add('contact-shake');
-    contactBtn.addEventListener('animationend', function(){
-      contactBtn.classList.remove('contact-shake');
-    }, {once: true});
-  }
-
-  document.querySelectorAll('.demo-link').forEach(function(btn){
-    btn.addEventListener('click', function(e){
-      e.preventDefault();
-      if (window.innerWidth <= 860) {
-        window.location.href = 'mailto:ritesh@cse.iitkgp.ac.in';
-        return;
-      }
-      const scrollEl = document.getElementById('main-scroll');
-      const currentScroll = scrollEl ? scrollEl.scrollTop : window.scrollY;
-      if (currentScroll === 0) {
-        doShake();
-      } else {
-        // Estimate scroll duration based on distance (smooth scroll ~500ms max)
-        const dist = currentScroll;
-        const delay = Math.min(100 + dist * 0.3, 600);
-        if (scrollEl) {
-          scrollEl.scrollTo({top: 0, behavior: 'smooth'});
-        } else {
-          window.scrollTo({top: 0, behavior: 'smooth'});
-        }
-        setTimeout(doShake, delay);
-      }
-    });
-  });
-})();
 
 // ─── MOBILE SIDEBAR DRAWER ───
 (function() {
@@ -2559,7 +2506,10 @@ function playSoftWhoosh() {
   }
 })();
 
+
+
 </script>
+
 
 
 <script>(function(){let tip=document.createElement("div");tip.id="globalSponsorTooltip";Object.assign(tip.style,{position:"fixed",padding:"6px 10px",background:"rgba(0,0,0,.85)",color:"#fff",borderRadius:"6px",fontSize:"13px",pointerEvents:"none",zIndex:99999,opacity:0,transition:"opacity .2s"});document.body.appendChild(tip);let t;function show(item){clearTimeout(t);let n=item.getAttribute('data-name')||item.querySelector('img')?.alt||'';if(!n)return;tip.textContent=n;let r=item.getBoundingClientRect();tip.style.left=(r.left+r.width/2-tip.offsetWidth/2)+'px';tip.style.top=(r.top-30)+'px';tip.style.opacity=1;t=setTimeout(()=>tip.style.opacity=0,2500);}document.addEventListener('mouseover',e=>{let it=e.target.closest('.sponsor-item');if(it)show(it);});document.addEventListener('click',e=>{let it=e.target.closest('.sponsor-item');if(it){e.stopPropagation();show(it);}});const mo=new MutationObserver(()=>{document.querySelectorAll('.sponsor-item').forEach(it=>{if(!it.dataset.name){let a=it.querySelector('img')?.alt;if(a)it.dataset.name=a;}})});mo.observe(document.body,{childList:true,subtree:true});})();</script></body>
