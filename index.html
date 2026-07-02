@@ -838,37 +838,34 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 .demo-icon-wrap svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 @keyframes demoIconFloat{
-  0%   {transform:translateY(0)    rotate(0deg)  scale(1);}
-  25%  {transform:translateY(-6px) rotate(-8deg) scale(1.12);}
-  50%  {transform:translateY(-9px) rotate(6deg)  scale(1.15);}
-  75%  {transform:translateY(-5px) rotate(-4deg) scale(1.1);}
-  100% {transform:translateY(0)    rotate(0deg)  scale(1);}
+  0%   {transform:translateY(0)    scale(1);}
+  50%  {transform:translateY(-5px) scale(1.06);}
+  100% {transform:translateY(0)    scale(1);}
 }
 
 @keyframes demoIconGlow{
   0%,100%{box-shadow:0 2px 6px rgba(30,30,36,0.10);}
-  50%    {box-shadow:0 8px 24px rgba(91,127,166,0.35), 0 2px 6px rgba(30,30,36,0.10);}
+  50%    {box-shadow:0 6px 18px rgba(91,127,166,0.22), 0 2px 6px rgba(30,30,36,0.08);}
+}
+
+.demo-icon-wrap{
+  transition:transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .demo-card:hover .demo-icon-wrap{
-  animation:demoIconFloat 0.7s cubic-bezier(.34,1.56,.64,1) forwards, demoIconGlow 0.7s ease forwards;
-}
-.demo-bg-agent .demo-card:hover .demo-icon-wrap,
-.demo-card.demo-bg-agent:hover .demo-icon-wrap{
-  animation:demoIconFloat 0.7s cubic-bezier(.34,1.56,.64,1) forwards, demoIconGlow 0.7s ease forwards;
-  --glow:rgba(91,127,166,0.4);
+  animation:demoIconFloat 1.2s ease-in-out infinite, demoIconGlow 1.2s ease-in-out infinite;
 }
 .demo-card.demo-bg-nlp:hover .demo-icon-wrap{
-  animation:demoIconFloat 0.7s cubic-bezier(.34,1.56,.64,1) forwards;
-  box-shadow:0 8px 24px rgba(110,148,120,0.38), 0 2px 6px rgba(30,30,36,0.10);
+  animation:demoIconFloat 1.2s ease-in-out infinite;
+  box-shadow:0 6px 18px rgba(110,148,120,0.25), 0 2px 6px rgba(30,30,36,0.08);
 }
 .demo-card.demo-bg-ml:hover .demo-icon-wrap{
-  animation:demoIconFloat 0.7s cubic-bezier(.34,1.56,.64,1) forwards;
-  box-shadow:0 8px 24px rgba(160,120,64,0.38), 0 2px 6px rgba(30,30,36,0.10);
+  animation:demoIconFloat 1.2s ease-in-out infinite;
+  box-shadow:0 6px 18px rgba(160,120,64,0.25), 0 2px 6px rgba(30,30,36,0.08);
 }
 .demo-card.demo-bg-doc:hover .demo-icon-wrap{
-  animation:demoIconFloat 0.7s cubic-bezier(.34,1.56,.64,1) forwards;
-  box-shadow:0 8px 24px rgba(160,88,112,0.38), 0 2px 6px rgba(30,30,36,0.10);
+  animation:demoIconFloat 1.2s ease-in-out infinite;
+  box-shadow:0 6px 18px rgba(160,88,112,0.25), 0 2px 6px rgba(30,30,36,0.08);
 }
 
 .demo-bg-agent .demo-card-top{background:linear-gradient(135deg,#eef3f9 0%,#dde6f2 100%)}
@@ -1544,7 +1541,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
         "url": "https://github.com/Jantram/jantram.github.io/blob/main/gemini-svg__1_-removebg-preview.png"
       },
       "image": "https://github.com/Jantram/jantram.github.io/blob/main/gemini-svg__1_-removebg-preview.png",
-      "description": "Jantram is a research group at IIT Kharagpur focused on Agentic AI, and Applied Machine Learning.",
+      "description": "Jantram is an AI research group at IIT Kharagpur focused on Agentic AI, Natural Language Processing, and Applied Machine Learning.",
       "sameAs": [
         "https://github.com/Jantram"
       ]
@@ -1562,7 +1559,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
   ]
 }
 </script>
-<meta name="description" content="Jantram - a research group at IIT Kharagpur focused on Agentic AI, and Applied Machine Learning.">
+<meta name="description" content="Jantram - an AI research group at IIT Kharagpur focused on Agentic AI, Natural Language Processing, and Applied Machine Learning.">
 
 <meta property="og:title" content="Jantram">
 <meta property="og:description" content="Agentic AI research lab.">
@@ -1659,7 +1656,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
           </div>
         </div>
         <div class="intro-text">
-          <p class="intro-bio">Jantram is a research group at IIT Kharagpur focused on Agentic AI, and Applied Machine Learning. We build end-to-end systems that understand language, reason over complex inputs, and act autonomously in real-world environments. Our work spans foundational research problems in developing democratized machine learning models with the goal of making intelligent systems more accessible, capable, and reliable.</p>
+          <p class="intro-bio">Jantram is an AI research group at IIT Kharagpur focused on Agentic AI, Natural Language Processing, and Applied Machine Learning. We build systems that understand language, reason over complex inputs, and act autonomously in real-world environments. Our work spans foundational research and practical tools, with the goal of making intelligent systems more capable, interpretable, and reliable.</p>
         </div>
       </div>
     </section>
@@ -1668,7 +1665,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
     <section class="section" id="news">
       <div class="section-header" id="newsHeader">
         <h2 class="section-heading">Latest News</h2>
-        <span class="section-meta news-lastupdated">Last updated on June 2026</span>
+        <span class="section-meta news-lastupdated">Last updated at June 2026</span>
       </div>
       <div class="section-body">
         <div class="news-list">
