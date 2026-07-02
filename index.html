@@ -981,7 +981,8 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 
 @media(max-width:860px){
   .back-to-top{
-    bottom:1.25rem;
+    position:fixed;
+    bottom:1.5rem;
     right:1.25rem;
     width:48px;
     height:48px;
@@ -989,6 +990,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
     color:#fff;
     border-color:transparent;
     box-shadow:0 6px 24px rgba(91,127,166,0.45);
+    z-index:9000;
   }
   .back-to-top.visible{
     animation:bttBounceIn 0.5s cubic-bezier(.34,1.56,.64,1) forwards, bttPulseRing 2s 0.6s ease-out;
@@ -1319,15 +1321,18 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
     padding:1.75rem 1.25rem;
   }
   .intro-inner{
-    grid-template-columns:110px 1fr;
-    gap:1.25rem;
-    align-items:start;
-    justify-items:start;
-    text-align:left;
+    display:block;
   }
   .intro-photo-wrap{
-    width:110px;
-    height:110px;
+    float:left;
+    width:100px;
+    height:100px;
+    margin:0 1.1rem 0.5rem 0;
+  }
+  .intro-inner::after{
+    content:'';
+    display:table;
+    clear:both;
   }
   .intro-text{
     text-align:left;
@@ -1945,8 +1950,14 @@ function onScroll() {
   if (backToTop) backToTop.classList.toggle('visible', getScrollTop() > 420);
 }
 
-if (mainScroll) mainScroll.addEventListener('scroll', onScroll);
+if (mainScroll) mainScroll.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('scroll', onScroll, { passive: true });
+// Ensure button is a direct child of body so position:fixed is viewport-relative
+if (backToTop && backToTop.parentElement !== document.body) {
+  document.body.appendChild(backToTop);
+}
+// Trigger on load in case user refreshes mid-page
+onScroll();
 
 if (backToTop) {
   backToTop.addEventListener('click', () => {
@@ -2224,7 +2235,7 @@ function playSoftWhoosh() {
       const flipBack = card.querySelector('.flip-back');
       card.classList.add('flipping-back');
       thanosDisintegrate(flipBack, () => {
-        // playSoftWhoosh();
+        playSoftWhoosh();
         card.classList.remove('flipped');
         setTimeout(() => {
           card.classList.remove('flipping-back');
@@ -2451,8 +2462,6 @@ function playSoftWhoosh() {
     });
   }
 })();
-
-
 
 </script>
 
