@@ -2469,5 +2469,304 @@ function playSoftWhoosh() {
 
 </script>
 
+<!-- ─── TINY ROBOT TOPBAR ANIMATION ─── -->
+<script>
+(function(){
+  // Desktop only
+  if(window.innerWidth <= 860) return;
+
+  // ── Config ──────────────────────────────────────────────
+  const MIN_DELAY = 8000;   // ms before first appearance
+  const MAX_DELAY = 22000;
+  const REVISIT_MIN = 30000;
+  const REVISIT_MAX = 75000;
+
+  // ── Robot SVG builder ───────────────────────────────────
+  function createRobot() {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 36 52');
+    svg.setAttribute('width', '36');
+    svg.setAttribute('height', '52');
+    svg.style.cssText = 'overflow:visible;display:block;';
+
+    // Colours
+    const body   = '#5b7fa6';
+    const bodyDk = '#3d5f82';
+    const face   = '#dde6f2';
+    const eye    = '#1e1e24';
+    const mouth  = '#3d5f82';
+    const leg    = '#3d5f82';
+    const arm    = '#4a6e94';
+    const antenna= '#a07840';
+    const glow   = '#0EA5E9';
+
+    svg.innerHTML = `
+      <!-- antenna -->
+      <line x1="18" y1="2" x2="18" y2="9" stroke="${antenna}" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="18" cy="1.5" r="2.2" fill="${antenna}"/>
+      <circle cx="18" cy="1.5" r="1.1" fill="${glow}" class="robot-glow"/>
+
+      <!-- left arm (waving group) -->
+      <g class="robot-arm-wave" style="transform-origin:6px 22px">
+        <rect x="1" y="19" width="6" height="3" rx="1.5" fill="${arm}"/>
+        <rect x="-2" y="20" width="4" height="2.5" rx="1.2" fill="${arm}"/>
+      </g>
+
+      <!-- right arm -->
+      <rect x="29" y="19" width="6" height="3" rx="1.5" fill="${arm}"/>
+      <rect x="32" y="20" width="4" height="2.5" rx="1.2" fill="${arm}"/>
+
+      <!-- body -->
+      <rect x="7" y="14" width="22" height="18" rx="4" fill="${body}"/>
+      <rect x="9" y="16" width="18" height="12" rx="2.5" fill="${face}" opacity="0.18"/>
+      <!-- chest panel -->
+      <rect x="11" y="19" width="14" height="8" rx="2" fill="${bodyDk}" opacity="0.55"/>
+      <circle cx="15" cy="23" r="1.5" fill="${glow}" opacity="0.85"/>
+      <circle cx="21" cy="23" r="1.5" fill="${glow}" opacity="0.55"/>
+      <rect x="13" y="26" width="10" height="1.5" rx="0.75" fill="${glow}" opacity="0.4"/>
+
+      <!-- head -->
+      <rect x="9" y="4" width="18" height="13" rx="4" fill="${body}"/>
+      <rect x="10" y="5" width="16" height="11" rx="3" fill="${face}"/>
+      <!-- eyes -->
+      <circle cx="14.5" cy="10" r="2.2" fill="${eye}"/>
+      <circle cx="21.5" cy="10" r="2.2" fill="${eye}"/>
+      <circle cx="15.2" cy="9.3" r="0.7" fill="white" opacity="0.7"/>
+      <circle cx="22.2" cy="9.3" r="0.7" fill="white" opacity="0.7"/>
+      <!-- happy mouth -->
+      <path class="robot-mouth-happy" d="M13.5 13 Q18 16 22.5 13" stroke="${mouth}" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <!-- surprised mouth (hidden by default) -->
+      <ellipse class="robot-mouth-surprised" cx="18" cy="13.5" rx="2" ry="1.5" fill="${mouth}" display="none"/>
+
+      <!-- left leg -->
+      <rect class="robot-leg-l" x="10" y="31" width="6" height="8" rx="2" fill="${leg}"/>
+      <rect x="9" y="37" width="8" height="3" rx="1.5" fill="${bodyDk}"/>
+      <!-- right leg -->
+      <rect class="robot-leg-r" x="20" y="31" width="6" height="8" rx="2" fill="${leg}"/>
+      <rect x="19" y="37" width="8" height="3" rx="1.5" fill="${bodyDk}"/>
+
+      <!-- bolt details -->
+      <circle cx="10" cy="16" r="1" fill="${bodyDk}" opacity="0.6"/>
+      <circle cx="26" cy="16" r="1" fill="${bodyDk}" opacity="0.6"/>
+      <circle cx="10" cy="30" r="1" fill="${bodyDk}" opacity="0.6"/>
+      <circle cx="26" cy="30" r="1" fill="${bodyDk}" opacity="0.6"/>
+    `;
+    return svg;
+  }
+
+  // ── Build container ─────────────────────────────────────
+  const wrap = document.createElement('div');
+  wrap.id = 'robotWrap';
+  // z-index 19 = below topbar (z-index 20), so robot body hides behind topbar
+  // but the robot head peeks above it visually via translateY
+  wrap.style.cssText = `
+    position:fixed;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    pointer-events:none;
+    z-index:19;
+  `;
+
+  const robot = document.createElement('div');
+  robot.id = 'tinyRobot';
+  robot.style.cssText = `
+    position:absolute;
+    top:0;
+    left:0;
+    width:36px;
+    height:52px;
+    transform: translateY(44px);
+    will-change:transform;
+    filter:drop-shadow(0 2px 6px rgba(30,30,36,0.22));
+  `;
+
+  const svg = createRobot();
+  robot.appendChild(svg);
+  wrap.appendChild(robot);
+  document.body.appendChild(wrap);
+
+  // ── CSS for robot sub-animations ─────────────────────────
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes robotWave {
+      0%,100%{ transform: rotate(0deg); }
+      20%    { transform: rotate(-55deg) translateY(-4px); }
+      40%    { transform: rotate(-30deg) translateY(-2px); }
+      60%    { transform: rotate(-55deg) translateY(-4px); }
+      80%    { transform: rotate(-20deg); }
+    }
+    @keyframes robotBob {
+      0%,100%{ transform: translateY(0); }
+      50%    { transform: translateY(-2px); }
+    }
+    @keyframes robotLegL {
+      0%,100%{ transform: rotate(0deg); }
+      50%    { transform: rotate(18deg) translateY(-1px); }
+    }
+    @keyframes robotLegR {
+      0%,100%{ transform: rotate(0deg); }
+      50%    { transform: rotate(-18deg) translateY(-1px); }
+    }
+    @keyframes robotGlow {
+      0%,100%{ opacity:0.85; }
+      50%    { opacity:0.3; }
+    }
+    #tinyRobot .robot-glow { animation: robotGlow 1.1s ease-in-out infinite; }
+    #tinyRobot.waving .robot-arm-wave {
+      animation: robotWave 0.55s ease-in-out infinite;
+    }
+    #tinyRobot.walking .robot-leg-l {
+      animation: robotLegL 0.38s ease-in-out infinite;
+      transform-origin: 13px 31px;
+    }
+    #tinyRobot.walking .robot-leg-r {
+      animation: robotLegR 0.38s ease-in-out infinite;
+      transform-origin: 23px 31px;
+    }
+    #tinyRobot.walking {
+      animation: robotBob 0.38s ease-in-out infinite;
+    }
+  `;
+  document.head.appendChild(style);
+
+  // ── Sequence state machine ────────────────────────────────
+  let running = false;
+
+  function getTopbarRect() {
+    const tb = document.querySelector('.topbar');
+    return tb ? tb.getBoundingClientRect() : {left:0, right:window.innerWidth, top:0, height:44};
+  }
+
+  function peekIn(startX, dir, onDone) {
+    // Robot starts fully hidden below topbar, peeks up
+    robot.style.transition = 'none';
+    robot.style.left = startX + 'px';
+    robot.style.top  = '0px';
+    robot.style.transform = 'translateY(52px)';  // fully hidden behind topbar
+
+    // surprised face on peek start
+    svg.querySelector('.robot-mouth-happy').setAttribute('display','none');
+    svg.querySelector('.robot-mouth-surprised').setAttribute('display','');
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        robot.style.transition = 'transform 0.45s cubic-bezier(.34,1.56,.64,1)';
+        // Raise so roughly the top 22px (head) pokes above topbar bottom
+        robot.style.transform = 'translateY(28px)';
+      });
+    });
+
+    setTimeout(() => {
+      // switch to happy
+      svg.querySelector('.robot-mouth-happy').setAttribute('display','');
+      svg.querySelector('.robot-mouth-surprised').setAttribute('display','none');
+      onDone();
+    }, 550);
+  }
+
+  function wave(duration, onDone) {
+    robot.classList.add('waving');
+    setTimeout(() => {
+      robot.classList.remove('waving');
+      onDone();
+    }, duration);
+  }
+
+  function walk(fromX, toX, duration, onDone) {
+    const dir = toX > fromX ? 1 : -1;
+    svg.style.transform = dir < 0 ? 'scaleX(-1)' : '';
+    svg.style.transformOrigin = dir < 0 ? '18px center' : '';
+
+    robot.classList.add('walking');
+    robot.style.transition = `left ${duration}ms linear`;
+    robot.style.left = toX + 'px';
+
+    setTimeout(() => {
+      robot.classList.remove('walking');
+      svg.style.transform = '';
+      onDone();
+    }, duration);
+  }
+
+  function diveOut(onDone) {
+    robot.style.transition = 'transform 0.35s cubic-bezier(.55,0,.65,1)';
+    robot.style.transform = 'translateY(52px)'; // dive behind topbar
+    setTimeout(() => {
+      running = false;
+      onDone();
+    }, 400);
+  }
+
+  function runSequence() {
+    if(running) return;
+    running = true;
+
+    const tb = getTopbarRect();
+    const topbarLeft  = tb.left;
+    const topbarRight = tb.right;
+    const topbarH     = tb.height || 44;
+
+    // Pick a random side to appear from
+    const fromLeft = Math.random() < 0.5;
+    const margin = 20;
+    const startX = fromLeft
+      ? topbarLeft + margin
+      : topbarRight - 36 - margin;
+
+    // Walk across to somewhere between 25%–75% of topbar width
+    const walkFraction = 0.25 + Math.random() * 0.5;
+    const endX = topbarLeft + (topbarRight - topbarLeft) * walkFraction - 18;
+
+    // Walk speed: 120–180px/s
+    const walkDist = Math.abs(endX - startX);
+    const walkSpeed = 130 + Math.random() * 60;
+    const walkDur = Math.round((walkDist / walkSpeed) * 1000);
+
+    // Wave duration: 1.5–2.5 seconds
+    const waveDur = 1500 + Math.random() * 1000;
+
+    // Position the robot fixed relative to viewport top
+    // Position so robot bottom aligns at topbar bottom edge.
+    // translateY(0) = robot fully visible above topbar bottom (peeks up).
+    // translateY(52px) = robot fully hidden behind topbar.
+    robot.style.top = (topbarH - 52) + 'px';
+
+    // Phase 1: peek in
+    peekIn(startX, fromLeft ? 1 : -1, () => {
+      // Phase 2: wave
+      wave(waveDur, () => {
+        // Phase 3: walk across
+        walk(startX, endX, walkDur, () => {
+          // Phase 4: wave again briefly
+          robot.classList.add('waving');
+          setTimeout(() => {
+            robot.classList.remove('waving');
+            // Phase 5: dive out
+            diveOut(() => {
+              scheduleNext();
+            });
+          }, 700);
+        });
+      });
+    });
+  }
+
+  function scheduleNext() {
+    const delay = running
+      ? MIN_DELAY + Math.random() * (MAX_DELAY - MIN_DELAY)
+      : REVISIT_MIN + Math.random() * (REVISIT_MAX - REVISIT_MIN);
+    setTimeout(runSequence, delay);
+  }
+
+  // Initial delay
+  const firstDelay = MIN_DELAY + Math.random() * (MAX_DELAY - MIN_DELAY);
+  setTimeout(runSequence, firstDelay);
+
+})();
+</script>
+
 <script>(function(){let tip=document.createElement("div");tip.id="globalSponsorTooltip";Object.assign(tip.style,{position:"fixed",padding:"6px 10px",background:"rgba(0,0,0,.85)",color:"#fff",borderRadius:"6px",fontSize:"13px",pointerEvents:"none",zIndex:99999,opacity:0,transition:"opacity .2s"});document.body.appendChild(tip);let t;function show(item){clearTimeout(t);let n=item.getAttribute('data-name')||item.querySelector('img')?.alt||'';if(!n)return;tip.textContent=n;let r=item.getBoundingClientRect();tip.style.left=(r.left+r.width/2-tip.offsetWidth/2)+'px';tip.style.top=(r.top-30)+'px';tip.style.opacity=1;t=setTimeout(()=>tip.style.opacity=0,2500);}document.addEventListener('mouseover',e=>{let it=e.target.closest('.sponsor-item');if(it)show(it);});document.addEventListener('click',e=>{let it=e.target.closest('.sponsor-item');if(it){e.stopPropagation();show(it);}});const mo=new MutationObserver(()=>{document.querySelectorAll('.sponsor-item').forEach(it=>{if(!it.dataset.name){let a=it.querySelector('img')?.alt;if(a)it.dataset.name=a;}})});mo.observe(document.body,{childList:true,subtree:true});})();</script></body>
 </html>
