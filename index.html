@@ -38,7 +38,7 @@
   --rose-lt:#f0dde4;
   --nav-h:58px;
 }
-html{scroll-behavior:smooth;font-size:22px}
+html{scroll-behavior:smooth;font-size:20px}
 body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line-height:1.65;min-height:100vh}
 
 /* ─── LAYOUT SHELL ─── */
@@ -575,7 +575,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 /* ─── STUDENTS ─── */
 .students-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
   gap:1.1rem;
   padding-top:2rem;
 }
@@ -836,6 +836,40 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 }
 
 .demo-icon-wrap svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+@keyframes demoIconFloat{
+  0%   {transform:translateY(0)    rotate(0deg)  scale(1);}
+  25%  {transform:translateY(-6px) rotate(-8deg) scale(1.12);}
+  50%  {transform:translateY(-9px) rotate(6deg)  scale(1.15);}
+  75%  {transform:translateY(-5px) rotate(-4deg) scale(1.1);}
+  100% {transform:translateY(0)    rotate(0deg)  scale(1);}
+}
+
+@keyframes demoIconGlow{
+  0%,100%{box-shadow:0 2px 6px rgba(30,30,36,0.10);}
+  50%    {box-shadow:0 8px 24px rgba(91,127,166,0.35), 0 2px 6px rgba(30,30,36,0.10);}
+}
+
+.demo-card:hover .demo-icon-wrap{
+  animation:demoIconFloat 0.7s cubic-bezier(.34,1.56,.64,1) forwards, demoIconGlow 0.7s ease forwards;
+}
+.demo-bg-agent .demo-card:hover .demo-icon-wrap,
+.demo-card.demo-bg-agent:hover .demo-icon-wrap{
+  animation:demoIconFloat 0.7s cubic-bezier(.34,1.56,.64,1) forwards, demoIconGlow 0.7s ease forwards;
+  --glow:rgba(91,127,166,0.4);
+}
+.demo-card.demo-bg-nlp:hover .demo-icon-wrap{
+  animation:demoIconFloat 0.7s cubic-bezier(.34,1.56,.64,1) forwards;
+  box-shadow:0 8px 24px rgba(110,148,120,0.38), 0 2px 6px rgba(30,30,36,0.10);
+}
+.demo-card.demo-bg-ml:hover .demo-icon-wrap{
+  animation:demoIconFloat 0.7s cubic-bezier(.34,1.56,.64,1) forwards;
+  box-shadow:0 8px 24px rgba(160,120,64,0.38), 0 2px 6px rgba(30,30,36,0.10);
+}
+.demo-card.demo-bg-doc:hover .demo-icon-wrap{
+  animation:demoIconFloat 0.7s cubic-bezier(.34,1.56,.64,1) forwards;
+  box-shadow:0 8px 24px rgba(160,88,112,0.38), 0 2px 6px rgba(30,30,36,0.10);
+}
 
 .demo-bg-agent .demo-card-top{background:linear-gradient(135deg,#eef3f9 0%,#dde6f2 100%)}
 .demo-bg-agent .demo-icon-wrap{background:var(--blue-lt);color:var(--blue)}
