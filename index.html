@@ -2791,5 +2791,239 @@ function playSoftWhoosh() {
 })();
 </script>
 
+<!-- ─── ROBODOG COMPANION ─── -->
+<div id="robodogWrap" style="position:fixed;bottom:0;left:200px;z-index:8000;pointer-events:none;transition:left 0.18s cubic-bezier(.22,.68,0,1.2);display:none;">
+  <button id="robodogDismiss" title="Hide Byte" style="position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:50%;border:1.5px solid #888;background:#fff;color:#555;font-size:11px;line-height:1;cursor:pointer;pointer-events:all;display:flex;align-items:center;justify-content:center;padding:0;font-family:sans-serif;z-index:1;">✕</button>
+  <svg id="robodogSVG" width="110" height="130" viewBox="0 0 110 130" style="pointer-events:none;display:block;" aria-label="Byte the robot dog"></svg>
+</div>
+<style>
+#robodogWrap{filter:drop-shadow(0 4px 10px rgba(0,0,0,0.18))}
+#robodogDismiss:hover{background:#f0f0f0;border-color:#555}
+@keyframes rdTailWag{0%,100%{transform-origin:2px 2px;transform:rotate(-18deg)}50%{transform-origin:2px 2px;transform:rotate(18deg)}}
+@keyframes rdBlink{0%,94%,100%{transform:scaleY(1)}96%,98%{transform:scaleY(0.08)}}
+@keyframes rdYawnMouth{0%,100%{d:path("M-5,0 Q0,4 5,0")}40%,60%{d:path("M-7,0 Q0,10 7,0")}}
+@keyframes rdBobStand{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes rdBobSit{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
+@keyframes rdEarPerk{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-8deg)}}
+</style>
+<script>
+(function(){
+  if(window.innerWidth <= 860) return;
+
+  var wrap = document.getElementById('robodogWrap');
+  var svg  = document.getElementById('robodogSVG');
+  var dismissBtn = document.getElementById('robodogDismiss');
+
+  var STROKE = '#2a2a3a';
+  var FILL_BODY = '#f4f3f0';
+  var FILL_DARK = '#d0cec8';
+  var FILL_EYE  = '#3a7bd5';
+  var FILL_NOSE = '#2a2a3a';
+  var FILL_SCREEN = '#c8dff5';
+
+  var poses = ['sit','stand','yawn'];
+  var poseIdx = 0;
+  var pose = poses[poseIdx];
+
+  var targetX = window.innerWidth / 2;
+  var currentX = targetX;
+
+  function clamp(v,mn,mx){return Math.max(mn,Math.min(mx,v));}
+
+  document.addEventListener('mousemove', function(e){
+    targetX = clamp(e.clientX, 60, window.innerWidth - 60);
+  });
+
+  function lerp(a,b,t){return a+(b-a)*t;}
+
+  function tick(){
+    currentX = lerp(currentX, targetX, 0.09);
+    wrap.style.left = (currentX - 55) + 'px';
+    requestAnimationFrame(tick);
+  }
+
+  function buildSVG(p){
+    var ns = 'http://www.w3.org/2000/svg';
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+
+    function el(tag, attrs, parent){
+      var e = document.createElementNS(ns, tag);
+      for(var k in attrs) e.setAttribute(k, attrs[k]);
+      (parent||svg).appendChild(e);
+      return e;
+    }
+
+    var sw = '1.8';
+    var r  = {stroke:STROKE,'stroke-width':sw,'stroke-linecap':'round','stroke-linejoin':'round'};
+    var rf = Object.assign({},r,{fill:FILL_BODY});
+    var rd = Object.assign({},r,{fill:FILL_DARK});
+
+    if(p === 'sit'){
+      var g = el('g',{style:'animation:rdBobSit 2.2s ease-in-out infinite'});
+
+      // back haunches (rounded rect sitting)
+      el('rect',Object.assign({},rf,{x:'20',y:'78',width:'26',height:'22',rx:'8'}),g);
+      // front legs straight down
+      el('line',Object.assign({},r,{stroke:STROKE,'stroke-width':'5',x1:'35',y1:'98',x2:'35',y2:'116'}),g);
+      el('line',Object.assign({},r,{stroke:STROKE,'stroke-width':'5',x1:'62',y1:'98',x2:'62',y2:'116'}),g);
+      // paws
+      el('ellipse',Object.assign({},rd,{cx:'35',cy:'118',rx:'7',ry:'4'}),g);
+      el('ellipse',Object.assign({},rd,{cx:'62',cy:'118',rx:'7',ry:'4'}),g);
+      // body
+      el('rect',Object.assign({},rf,{x:'22',y:'60',width:'58',height:'42',rx:'14'}),g);
+      // chest panel
+      el('rect',Object.assign({},Object.assign({},r,{fill:FILL_SCREEN}),{x:'32',y:'68',width:'38',height:'24',rx:'5'}),g);
+      // chest panel lines (circuit style)
+      el('line',Object.assign({},r,{stroke:'#a8bdd6','stroke-width':'1',x1:'36',y1:'74',x2:'52',y2:'74'}),g);
+      el('line',Object.assign({},r,{stroke:'#a8bdd6','stroke-width':'1',x1:'36',y1:'79',x2:'48',y2:'79'}),g);
+      el('circle',{cx:'60',cy:'76',r:'3',fill:'#7eb8e8',stroke:'none'},g);
+      // tail
+      var tail = el('g',{style:'animation:rdTailWag 0.7s ease-in-out infinite;transform-origin:22px 70px'},g);
+      el('path',Object.assign({},r,{fill:'none',d:'M22,80 Q8,72 10,58 Q12,46 18,44'}),tail);
+      el('ellipse',Object.assign({},rd,{cx:'18',cy:'42',rx:'5',ry:'4'}),tail);
+
+      // neck
+      el('rect',Object.assign({},rf,{x:'38',y:'44',width:'22',height:'18',rx:'6'}),g);
+      // head
+      el('rect',Object.assign({},rf,{x:'28',y:'18',width:'46',height:'34',rx:'12'}),g);
+      // ear left
+      var earL = el('g',{style:'animation:rdEarPerk 2.2s ease-in-out infinite'},g);
+      el('path',Object.assign({},rf,{d:'M28,28 L18,14 L32,20 Z'}),earL);
+      // ear right
+      el('path',Object.assign({},rf,{d:'M74,28 L84,14 L70,20 Z'}),g);
+      // eye screen (visor)
+      el('rect',Object.assign({},Object.assign({},r,{fill:'#1e2d42'}),{x:'34',y:'26',width:'34',height:'16',rx:'7'}),g);
+      // eyes
+      var eyeG = el('g',{style:'animation:rdBlink 3.5s ease-in-out infinite'},g);
+      el('ellipse',{cx:'45',cy:'34',rx:'5',ry:'5.5',fill:FILL_EYE,stroke:'none'},eyeG);
+      el('ellipse',{cx:'57',cy:'34',rx:'5',ry:'5.5',fill:FILL_EYE,stroke:'none'},eyeG);
+      el('circle',{cx:'46.5',cy:'32.5',r:'1.5',fill:'#fff',stroke:'none'},eyeG);
+      el('circle',{cx:'58.5',cy:'32.5',r:'1.5',fill:'#fff',stroke:'none'},eyeG);
+      // snout
+      el('rect',Object.assign({},rf,{x:'36',y:'42',width:'30',height:'14',rx:'7'}),g);
+      // nose
+      el('ellipse',{cx:'51',cy:'46',rx:'5',ry:'3.5',fill:FILL_NOSE,stroke:'none'},g);
+      // mouth
+      el('path',Object.assign({},r,{fill:'none',stroke:STROKE,'stroke-width':'1.5',d:'M46,52 Q51,56 56,52'}),g);
+      // antenna
+      el('line',Object.assign({},r,{x1:'51',y1:'18',x2:'51',y2:'10'}),g);
+      el('circle',{cx:'51',cy:'8',r:'3',fill:'#3a7bd5',stroke:STROKE,'stroke-width':'1.5'},g);
+
+    } else if(p === 'stand'){
+      var g = el('g',{style:'animation:rdBobStand 1.4s ease-in-out infinite'});
+
+      // back legs
+      el('line',Object.assign({},r,{stroke:STROKE,'stroke-width':'5',x1:'28',y1:'92',x2:'24',y2:'116'}),g);
+      el('line',Object.assign({},r,{stroke:STROKE,'stroke-width':'5',x1:'36',y1:'92',x2:'38',y2:'116'}),g);
+      // front legs
+      el('line',Object.assign({},r,{stroke:STROKE,'stroke-width':'5',x1:'66',y1:'92',x2:'62',y2:'116'}),g);
+      el('line',Object.assign({},r,{stroke:STROKE,'stroke-width':'5',x1:'74',y1:'92',x2:'76',y2:'116'}),g);
+      // paws
+      el('ellipse',Object.assign({},rd,{cx:'24',cy:'118',rx:'7',ry:'4'}),g);
+      el('ellipse',Object.assign({},rd,{cx:'38',cy:'118',rx:'7',ry:'4'}),g);
+      el('ellipse',Object.assign({},rd,{cx:'62',cy:'118',rx:'7',ry:'4'}),g);
+      el('ellipse',Object.assign({},rd,{cx:'76',cy:'118',rx:'7',ry:'4'}),g);
+      // body (horizontal, longer)
+      el('rect',Object.assign({},rf,{x:'20',y:'68',width:'62',height:'28',rx:'14'}),g);
+      // tail up
+      var tail = el('g',{style:'animation:rdTailWag 0.55s ease-in-out infinite'},g);
+      el('path',Object.assign({},r,{fill:'none',d:'M20,76 Q6,68 8,54 Q10,42 16,40'}),tail);
+      el('ellipse',Object.assign({},rd,{cx:'16',cy:'38',rx:'5',ry:'4'}),tail);
+      // chest panel
+      el('rect',Object.assign({},Object.assign({},r,{fill:FILL_SCREEN}),{x:'34',y:'74',width:'32',height:'16',rx:'4'}),g);
+      el('circle',{cx:'50',cy:'82',r:'3',fill:'#7eb8e8',stroke:'none'},g);
+      el('line',Object.assign({},r,{stroke:'#a8bdd6','stroke-width':'1',x1:'37',y1:'78',x2:'48',y2:'78'}),g);
+      // neck short
+      el('rect',Object.assign({},rf,{x:'60',y:'52',width:'18',height:'18',rx:'6'}),g);
+      // head (to the right, alert)
+      el('rect',Object.assign({},rf,{x:'54',y:'24',width:'46',height:'34',rx:'12'}),g);
+      // ear
+      el('path',Object.assign({},rf,{d:'M96,30 L108,16 L92,22 Z'}),g);
+      el('path',Object.assign({},rf,{d:'M56,30 L48,18 L64,24 Z'}),g);
+      // eye visor
+      el('rect',Object.assign({},Object.assign({},r,{fill:'#1e2d42'}),{x:'60',y:'30',width:'34',height:'16',rx:'7'}),g);
+      var eyeG = el('g',{style:'animation:rdBlink 4s ease-in-out infinite'},g);
+      el('ellipse',{cx:'70',cy:'38',rx:'5',ry:'5.5',fill:FILL_EYE,stroke:'none'},eyeG);
+      el('ellipse',{cx:'83',cy:'38',rx:'5',ry:'5.5',fill:FILL_EYE,stroke:'none'},eyeG);
+      el('circle',{cx:'71.5',cy:'36.5',r:'1.5',fill:'#fff',stroke:'none'},eyeG);
+      el('circle',{cx:'84.5',cy:'36.5',r:'1.5',fill:'#fff',stroke:'none'},eyeG);
+      // snout
+      el('rect',Object.assign({},rf,{x:'60',y:'46',width:'28',height:'14',rx:'7'}),g);
+      el('ellipse',{cx:'74',cy:'50',rx:'5',ry:'3.5',fill:FILL_NOSE,stroke:'none'},g);
+      el('path',Object.assign({},r,{fill:'none',stroke:STROKE,'stroke-width':'1.5',d:'M69,56 Q74,60 79,56'}),g);
+      // antenna
+      el('line',Object.assign({},r,{x1:'77',y1:'24',x2:'80',y2:'14'}),g);
+      el('circle',{cx:'80',cy:'12',r:'3',fill:'#3a7bd5',stroke:STROKE,'stroke-width':'1.5'},g);
+
+      svg.appendChild(g);
+      return;
+    } else if(p === 'yawn'){
+      var g = el('g',{style:'animation:rdBobSit 3s ease-in-out infinite'});
+
+      // same sit layout base
+      el('rect',Object.assign({},rf,{x:'20',y:'78',width:'26',height:'22',rx:'8'}),g);
+      el('line',Object.assign({},r,{stroke:STROKE,'stroke-width':'5',x1:'35',y1:'98',x2:'35',y2:'116'}),g);
+      el('line',Object.assign({},r,{stroke:STROKE,'stroke-width':'5',x1:'62',y1:'98',x2:'62',y2:'116'}),g);
+      el('ellipse',Object.assign({},rd,{cx:'35',cy:'118',rx:'7',ry:'4'}),g);
+      el('ellipse',Object.assign({},rd,{cx:'62',cy:'118',rx:'7',ry:'4'}),g);
+      el('rect',Object.assign({},rf,{x:'22',y:'60',width:'58',height:'42',rx:'14'}),g);
+      el('rect',Object.assign({},Object.assign({},r,{fill:FILL_SCREEN}),{x:'32',y:'68',width:'38',height:'24',rx:'5'}),g);
+      el('line',Object.assign({},r,{stroke:'#a8bdd6','stroke-width':'1',x1:'36',y1:'74',x2:'52',y2:'74'}),g);
+      el('line',Object.assign({},r,{stroke:'#a8bdd6','stroke-width':'1',x1:'36',y1:'79',x2:'48',y2:'79'}),g);
+      el('circle',{cx:'60',cy:'76',r:'3',fill:'#7eb8e8',stroke:'none'},g);
+      // tail slow wag
+      var tail = el('g',{style:'animation:rdTailWag 1.4s ease-in-out infinite'},g);
+      el('path',Object.assign({},r,{fill:'none',d:'M22,80 Q8,72 10,58 Q12,46 18,44'}),tail);
+      el('ellipse',Object.assign({},rd,{cx:'18',cy:'42',rx:'5',ry:'4'}),tail);
+      // neck tilted
+      el('rect',Object.assign({},rf,{x:'36',y:'44',width:'22',height:'18',rx:'6',transform:'rotate(10,47,53)'}),g);
+      // head tilted (yawning)
+      el('rect',Object.assign({},rf,{x:'26',y:'16',width:'46',height:'34',rx:'12',transform:'rotate(8,49,33)'}),g);
+      // ears droopy
+      el('path',Object.assign({},rf,{d:'M30,26 L19,10 L33,18 Z',transform:'rotate(8,49,33)'}),g);
+      el('path',Object.assign({},rf,{d:'M72,26 L82,10 L68,18 Z',transform:'rotate(8,49,33)'}),g);
+      // visor half-closed (sleepy)
+      el('rect',Object.assign({},Object.assign({},r,{fill:'#1e2d42'}),{x:'32',y:'24',width:'34',height:'12',rx:'6',transform:'rotate(8,49,33)'}),g);
+      // half-closed eyes (sleepy — small slits)
+      el('ellipse',{cx:'44',cy:'29',rx:'5',ry:'2.5',fill:FILL_EYE,stroke:'none',transform:'rotate(8,49,33)'},g);
+      el('ellipse',{cx:'56',cy:'31',rx:'5',ry:'2.5',fill:FILL_EYE,stroke:'none',transform:'rotate(8,49,33)'},g);
+      // snout
+      el('rect',Object.assign({},rf,{x:'34',y:'40',width:'30',height:'14',rx:'7',transform:'rotate(8,49,33)'}),g);
+      // big yawn mouth open
+      el('ellipse',{cx:'49',cy:'49',rx:'8',ry:'6',fill:'#1e2d42',stroke:STROKE,'stroke-width':'1.5',transform:'rotate(8,49,33)'},g);
+      // little tongue
+      el('ellipse',{cx:'49',cy:'53',rx:'4',ry:'3',fill:'#d05070',stroke:'none',transform:'rotate(8,49,33)'},g);
+      // zz bubble
+      el('text',{x:'76',y:'22','font-family':'Space Grotesk,sans-serif','font-size':'13','font-weight':'700',fill:'#5b7fa6',opacity:'0.7'},'zz',g).style.animation='rdBlink 2.5s ease-in-out infinite';
+      // antenna drooped
+      el('line',Object.assign({},r,{x1:'51',y1:'16',x2:'55',y2:'8',transform:'rotate(8,49,33)'}),g);
+      el('circle',{cx:'55',cy:'7',r:'3',fill:'#3a7bd5',stroke:STROKE,'stroke-width':'1.5',transform:'rotate(8,49,33)'},g);
+    }
+
+    svg.appendChild(g);
+  }
+
+  // Pose cycle: rotate every 6s
+  function nextPose(){
+    poseIdx = (poseIdx + 1) % poses.length;
+    pose = poses[poseIdx];
+    buildSVG(pose);
+  }
+
+  // Build initial pose and show (desktop only)
+  buildSVG(pose);
+  wrap.style.display = 'block';
+  var poseTimer = setInterval(nextPose, 6000);
+
+  dismissBtn.style.pointerEvents = 'all';
+  dismissBtn.addEventListener('click', function(){
+    wrap.style.display = 'none';
+    clearInterval(poseTimer);
+  });
+
+  requestAnimationFrame(tick);
+})();
+</script>
+
 <script>(function(){let tip=document.createElement("div");tip.id="globalSponsorTooltip";Object.assign(tip.style,{position:"fixed",padding:"6px 10px",background:"rgba(0,0,0,.85)",color:"#fff",borderRadius:"6px",fontSize:"13px",pointerEvents:"none",zIndex:99999,opacity:0,transition:"opacity .2s"});document.body.appendChild(tip);let t;function show(item){clearTimeout(t);let n=item.getAttribute('data-name')||item.querySelector('img')?.alt||'';if(!n)return;tip.textContent=n;let r=item.getBoundingClientRect();tip.style.left=(r.left+r.width/2-tip.offsetWidth/2)+'px';tip.style.top=(r.top-30)+'px';tip.style.opacity=1;t=setTimeout(()=>tip.style.opacity=0,2500);}document.addEventListener('mouseover',e=>{let it=e.target.closest('.sponsor-item');if(it)show(it);});document.addEventListener('click',e=>{let it=e.target.closest('.sponsor-item');if(it){e.stopPropagation();show(it);}});const mo=new MutationObserver(()=>{document.querySelectorAll('.sponsor-item').forEach(it=>{if(!it.dataset.name){let a=it.querySelector('img')?.alt;if(a)it.dataset.name=a;}})});mo.observe(document.body,{childList:true,subtree:true});})();</script></body>
 </html>
