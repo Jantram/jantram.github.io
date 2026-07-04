@@ -571,12 +571,19 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
   opacity:0;
 }
 .b-new.shine-play::after{
-  animation:badgeShine 1.1s cubic-bezier(0.4,0,0.2,1) forwards;
+  animation:badgeShineForward 0.7s cubic-bezier(0.4,0,0.2,1) forwards;
   animation-delay:0.3s;
 }
-@keyframes badgeShine{
+.b-new.shine-reverse::after{
+  animation:badgeShineReverse 0.7s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+@keyframes badgeShineForward{
   0%  { top:-100%; left:-100%; opacity:1; }
-  100%{ top:100%;  left:130%;  opacity:0; }
+  100%{ top:100%;  left:130%;  opacity:1; }
+}
+@keyframes badgeShineReverse{
+  0%  { top:100%;  left:130%;  opacity:1; }
+  100%{ top:-100%; left:-100%; opacity:0; }
 }
 .b-grant{background:#ede8f5;color:#6b52a8}
 
@@ -1739,11 +1746,11 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
         <article class="news-item">
             <div class="news-left">
               <span class="news-date">June 2026</span>
-              <span class="badge b-new">New</span>
+              <span class="badge b-grant">Grant</span>
             </div>
             <div class="news-content">
               <p class="news-headline">Thank you Persistent Systems</p>
-              <p class="news-body">Thank you for supporting the lab's ongoing efforts.</p>
+              <p class="news-body">Thank you Persistent Systems for supporting our ongoing efforts.</p>
             </div>
         </article>  
             
@@ -2365,9 +2372,17 @@ function playSoftWhoosh() {
     entries.forEach(function(entry){
       if(entry.isIntersecting){
         var badge = entry.target;
+        // Forward sweep
         badge.classList.add('shine-play');
         badge.addEventListener('animationend', function(){
           badge.classList.remove('shine-play');
+          // 1s pause, then reverse
+          setTimeout(function(){
+            badge.classList.add('shine-reverse');
+            badge.addEventListener('animationend', function(){
+              badge.classList.remove('shine-reverse');
+            }, {once:true});
+          }, 1000);
         }, {once:true});
         io.unobserve(badge);
       }
