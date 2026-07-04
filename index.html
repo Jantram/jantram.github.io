@@ -1697,14 +1697,25 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
       <div class="section-body">
         <div class="news-list">
 
-          <article class="news-item">
+        <article class="news-item">
+            <div class="news-left">
+              <span class="news-date">June 2026</span>
+              <span class="badge b-new">New</span>
+            </div>
+            <div class="news-content">
+              <p class="news-headline">Thank you Persistent Systems</p>
+              <p class="news-body">Thank you for supporting the lab's ongoing efforts.</p>
+            </div>
+        </article>  
+            
+        <article class="news-item">
             <div class="news-left">
               <span class="news-date">May 2026</span>
               <span class="badge b-new">New</span>
             </div>
             <div class="news-content">
               <p class="news-headline">Welcome Summer Interns</p>
-              <p class="news-body">We welcome 2026 batch of summer interns to IIT KGP. Happy learning!</p>
+              <p class="news-body">Welcome 2026 batch of summer interns to IIT KGP. Happy learning.</p>
             </div>
           </article>
 
@@ -1734,14 +1745,13 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
         <div class="pub-controls">
           <button class="pub-btn active" data-filter="all">All</button>
           <button class="pub-btn" data-filter="agent">Agentic AI</button>
-          <button class="pub-btn" data-filter="nlp">NLP</button>
-          <button class="pub-btn" data-filter="ml">Applied ML</button>
-          <button class="pub-btn" data-filter="curation">Data Curation</button>
+          <button class="pub-btn" data-filter="llm">LLM</button>
+          <button class="pub-btn" data-filter="curation">Data Management</button>
         </div>
 
         <div class="pub-list">
 
-          <div class="pub-item" data-topics="nlp ml curation">
+          <div class="pub-item" data-topics="llm curation">
             <div class="pub-year">2025</div>
             <div>
               <p class="pub-title">Train a Unified Multimodal Data Quality Classifier with Synthetic Data</p>
@@ -1755,7 +1765,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
             </div>
           </div>
 
-          <div class="pub-item" data-topics="nlp agent curation">
+          <div class="pub-item" data-topics="llm curation">
             <div class="pub-year">2025</div>
             <div>
               <p class="pub-title">DocTalk: Scalable Graph-based Dialogue Synthesis for Enhancing LLM Conversational Capabilities</p>
@@ -1769,7 +1779,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
             </div>
           </div>
 
-          <div class="pub-item" data-topics="agent nlp">
+          <div class="pub-item" data-topics="agent curation">
             <div class="pub-year">2025</div>
             <div>
               <p class="pub-title">Multimodal Policy Internalization for Conversational Agents</p>
@@ -1783,7 +1793,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
             </div>
           </div>
 
-          <div class="pub-item" data-topics="nlp ml curation">
+          <div class="pub-item" data-topics="llm curation">
             <div class="pub-year">2024</div>
             <div>
               <p class="pub-title">Shopping MMLU: A Massive Multi-Task Online Shopping Benchmark for Large Language Models</p>
@@ -1797,7 +1807,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
             </div>
           </div>
 
-          <div class="pub-item" data-topics="nlp ml curation">
+          <div class="pub-item" data-topics="curation">
             <div class="pub-year">2023</div>
             <div>
               <p class="pub-title">Self-training for Label-Efficient Information Extraction from Semi-Structured Web-Pages</p>
@@ -1815,7 +1825,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
       </div>
     </section>
 	
-	    <!-- STUDENTS -->
+	<!-- STUDENTS -->
     <section class="section" id="demos">
       <div class="section-header">
         <h2 class="section-heading">Software and Demos</h2>
