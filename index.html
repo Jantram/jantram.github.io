@@ -553,7 +553,31 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 .b-pub{background:var(--blue-lt);color:var(--blue)}
 .b-award{background:var(--amber-lt);color:var(--amber)}
 .b-talk{background:var(--sage-lt);color:var(--sage)}
-.b-new{background:var(--rose-lt);color:var(--rose)}
+.b-new{background:var(--rose-lt);color:var(--rose);position:relative;overflow:hidden;}
+.b-new::after{
+  content:'';
+  position:absolute;
+  top:-100%; left:-100%;
+  width:60%;
+  height:200%;
+  background:linear-gradient(
+    135deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.55) 50%,
+    rgba(255,255,255,0) 100%
+  );
+  transform:skewX(-20deg);
+  pointer-events:none;
+  opacity:0;
+}
+.b-new.shine-play::after{
+  animation:badgeShine 1.1s cubic-bezier(0.4,0,0.2,1) forwards;
+  animation-delay:0.3s;
+}
+@keyframes badgeShine{
+  0%  { top:-100%; left:-100%; opacity:1; }
+  100%{ top:100%;  left:130%;  opacity:0; }
+}
 .b-grant{background:#ede8f5;color:#6b52a8}
 
 .news-content{}
@@ -566,6 +590,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
   font-size:1rem;
   color:var(--ink-2);
   line-height:1.75;
+  text-align:justify;
 }
 
 .news-body em{font-style:italic;color:var(--ink-3)}
@@ -726,13 +751,15 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 .pub-year{
   font-size:0.74rem;
   font-weight:800;
-  color:var(--blue);
-  background:var(--blue-lt);
   border-radius:8px;
   padding:0.35rem 0.3rem;
   text-align:center;
   height:fit-content;
 }
+.pub-year-2026{background:var(--blue-lt);color:var(--blue)}
+.pub-year-2025{background:var(--rose-lt);color:var(--rose)}
+.pub-year-2024{background:var(--sage-lt);color:var(--sage)}
+.pub-year-2023{background:var(--amber-lt);color:var(--amber)}
 
 .pub-title{
   font-size:1rem;
@@ -760,6 +787,14 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
   margin-bottom:0.8rem;
   display:flex;align-items:flex-start;gap:0.5rem;flex-wrap:wrap;
 }
+.pub-venue a{
+  color:var(--blue);
+  text-decoration:none;
+  border-bottom:1px solid var(--blue-mid);
+  font-style:italic;
+  transition:color 0.14s, border-color 0.14s;
+}
+.pub-venue a:hover{color:var(--ink);border-color:var(--ink-3)}
 
 .venue-badge{
   font-style:normal;
@@ -1393,8 +1428,8 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
   }
   .intro-photo-wrap{
     float:left;
-    width:100px;
-    height:100px;
+    width:140px;
+    height:140px;
     margin:0 1rem 0.5rem 0;
   }
   .intro-inner::after{
@@ -1463,11 +1498,18 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
   .demo-bg-nlp   .demo-card-top{background:linear-gradient(135deg,#192b1f 0%,#1a2e22 100%)}
   .demo-bg-ml    .demo-card-top{background:linear-gradient(135deg,#2a2010 0%,#2e2412 100%)}
   .demo-bg-doc   .demo-card-top{background:linear-gradient(135deg,#2a1520 0%,#2e1824 100%)}
-  .pub-year{background:var(--blue-lt);color:var(--blue)}
+  .demo-bg-agent .demo-icon-wrap{background:rgba(91,127,166,0.28);color:#7eb8e8}
+  .demo-bg-nlp   .demo-icon-wrap{background:rgba(110,148,120,0.28);color:#82c994}
+  .demo-bg-ml    .demo-icon-wrap{background:rgba(160,120,64,0.28);color:#d4a060}
+  .demo-bg-doc   .demo-icon-wrap{background:rgba(160,88,112,0.28);color:#e0809c}
+  .pub-year-2026{background:var(--blue-lt);color:var(--blue)}
+  .pub-year-2025{background:var(--rose-lt);color:var(--rose)}
+  .pub-year-2024{background:var(--sage-lt);color:var(--sage)}
+  .pub-year-2023{background:var(--amber-lt);color:var(--amber)}
   .b-pub   {background:var(--blue-lt);color:var(--blue)}
   .b-award {background:var(--amber-lt);color:var(--amber)}
   .b-talk  {background:var(--sage-lt);color:var(--sage)}
-  .b-new   {background:var(--rose-lt);color:var(--rose)}
+  .b-new   {background:var(--rose-lt);color:var(--rose);position:relative;overflow:hidden;}
   .b-grant {background:#1e1830;color:#9b82d0}
   .venue-badge.vb-best{background:var(--amber-lt);color:var(--amber)}
   .tag-blue{background:var(--blue-lt);color:var(--blue)}
@@ -1743,17 +1785,17 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
           <button class="pub-btn active" data-filter="all">All</button>
           <button class="pub-btn" data-filter="agent">Agentic AI</button>
           <button class="pub-btn" data-filter="llm">LLM</button>
-          <button class="pub-btn" data-filter="curation">Data Management</button>
+          <button class="pub-btn" data-filter="curation">Data Mining</button>
         </div>
 
         <div class="pub-list">
 
           <div class="pub-item" data-topics="llm curation">
-            <div class="pub-year">2025</div>
+            <div class="pub-year pub-year-2025">2025</div>
             <div>
               <p class="pub-title">Train a Unified Multimodal Data Quality Classifier with Synthetic Data</p>
               <p class="pub-authors">W. Wang, R. Lin, S. Li, C. Lockard, <strong>R. Sarkhel</strong>, S. Lokegaonkar, J. Shang, X. Yan, N. Zalmout, X. Li</p>
-              <p class="pub-venue">EMNLP (Findings) 2025 · Findings of the Association for Computational Linguistics</p>
+              <p class="pub-venue"><a href="https://2025.emnlp.org" target="_blank" rel="noopener">EMNLP (Findings) 2025</a></p>
               <div class="pub-links">
                 <a href="https://doi.org/10.18653/v1/2025.findings-emnlp.104" class="pub-link">Paper</a>
                 <a href="https://aclanthology.org/2025.findings-emnlp.104.pdf" class="pub-link">PDF</a>
@@ -1763,11 +1805,11 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
           </div>
 
           <div class="pub-item" data-topics="llm curation">
-            <div class="pub-year">2025</div>
+            <div class="pub-year pub-year-2025">2025</div>
             <div>
               <p class="pub-title">DocTalk: Scalable Graph-based Dialogue Synthesis for Enhancing LLM Conversational Capabilities</p>
               <p class="pub-authors">J. Y. Lee, H. Bonab, N. Zalmout, M. Zeng, S. Lokegaonkar, C. Lockard, B. Huang, <strong>R. Sarkhel</strong>, H. Wang</p>
-              <p class="pub-venue">SIGDIAL 2025 · Annual Meeting of the Special Interest Group on Discourse and Dialogue</p>
+              <p class="pub-venue"><a href="https://2025.sigdial.org" target="_blank" rel="noopener">SIGDIAL 2025</a></p>
               <div class="pub-links">
                 <a href="https://aclanthology.org/2025.sigdial-1.53/" class="pub-link">Paper</a>
                 <a href="https://aclanthology.org/2025.sigdial-1.53.pdf" class="pub-link">PDF</a>
@@ -1777,11 +1819,11 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
           </div>
 
           <div class="pub-item" data-topics="agent curation">
-            <div class="pub-year">2025</div>
+            <div class="pub-year pub-year-2026">2026</div>
             <div>
               <p class="pub-title">Multimodal Policy Internalization for Conversational Agents</p>
               <p class="pub-authors">Z. Wang, J. Liu, A. Fazel, <strong>R. Sarkhel</strong>, X. Fan, X. Li, C. Guo, H. Ji, R. Sarikaya</p>
-              <p class="pub-venue">arXiv 2025 · Preprint</p>
+              <p class="pub-venue"><a href="https://iclr.cc/Conferences/2026" target="_blank" rel="noopener">ICLR 2026</a></p>
               <div class="pub-links">
                 <a href="https://doi.org/10.48550/arXiv.2510.09474" class="pub-link">Paper</a>
                 <a href="https://arxiv.org/pdf/2510.09474" class="pub-link">PDF</a>
@@ -1791,11 +1833,11 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
           </div>
 
           <div class="pub-item" data-topics="llm curation">
-            <div class="pub-year">2024</div>
+            <div class="pub-year pub-year-2024">2024</div>
             <div>
               <p class="pub-title">Shopping MMLU: A Massive Multi-Task Online Shopping Benchmark for Large Language Models</p>
               <p class="pub-authors">Y. Jin, Z. Li, C. Zhang, T. Cao, Y. Gao, P. Jayarao, M. Li, X. Liu, <strong>R. Sarkhel</strong>, X. Tang, et al.</p>
-              <p class="pub-venue">NeurIPS 2024 · Advances in Neural Information Processing Systems (Datasets and Benchmarks Track)</p>
+              <p class="pub-venue"><a href="https://neurips.cc/Conferences/2024" target="_blank" rel="noopener">NeurIPS 2024</a></p>
               <div class="pub-links">
                 <a href="http://papers.nips.cc/paper_files/paper/2024/hash/2049d75dd13db049897562bcf7d59da8-Abstract-Datasets_and_Benchmarks_Track.html" class="pub-link">Paper</a>
                 <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/2049d75dd13db049897562bcf7d59da8-Paper-Datasets_and_Benchmarks_Track.pdf" class="pub-link">PDF</a>
@@ -1805,11 +1847,11 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
           </div>
 
           <div class="pub-item" data-topics="curation">
-            <div class="pub-year">2023</div>
+            <div class="pub-year pub-year-2023">2023</div>
             <div>
               <p class="pub-title">Self-training for Label-Efficient Information Extraction from Semi-Structured Web-Pages</p>
               <p class="pub-authors"><strong>R. Sarkhel</strong>, B. Huang, C. Lockard, P. Shiralkar</p>
-              <p class="pub-venue">VLDB 2023 · Proceedings of the VLDB Endowment</p>
+              <p class="pub-venue"><a href="https://vldb.org/2023" target="_blank" rel="noopener">VLDB 2023</a></p>
               <div class="pub-links">
                 <a href="https://www.amazon.science/publications/self-training-for-label-efficient-information-extraction-from-semi-structured-web-pages" class="pub-link">Paper</a>
                 <a href="https://cdn.amazon.science/af/a7/d5ca2fc54780a9a615bebdc9bf67/self-training-for-label-efficient-information-extraction-from-semi-structured-web-pages.pdf" class="pub-link">PDF</a>
@@ -2314,6 +2356,25 @@ function playSoftWhoosh() {
 })();
 
 
+
+// ─── NEW BADGE SHINE: play once on first scroll into view ───
+(function(){
+  var badges = document.querySelectorAll('.b-new');
+  if(!badges.length) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        var badge = entry.target;
+        badge.classList.add('shine-play');
+        badge.addEventListener('animationend', function(){
+          badge.classList.remove('shine-play');
+        }, {once:true});
+        io.unobserve(badge);
+      }
+    });
+  }, {threshold:0.6});
+  badges.forEach(function(b){ io.observe(b); });
+})();
 
 // ─── MOBILE SIDEBAR DRAWER ───
 (function() {
