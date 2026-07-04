@@ -503,7 +503,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 
 .news-item{
   display:grid;
-  grid-template-columns:120px 1fr;
+  grid-template-columns:200px 1fr;
   gap:0 2.5rem;
   padding:1.75rem 1.9rem;
   align-items:start;
@@ -524,9 +524,11 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 
 .news-left{
   display:flex;
-  flex-direction:column;
-  gap:0.75rem;
+  flex-direction:row;
+  align-items:center;
+  gap:0.6rem;
   padding-top:0.15rem;
+  flex-wrap:wrap;
 }
 
 .news-date{
@@ -1367,7 +1369,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
     grid-template-columns:1fr;
     padding:1.5rem;
   }
-  .news-left{flex-direction:row;align-items:center}
+  .news-left{flex-direction:row;align-items:center;gap:0.6rem}
   .pub-item{
     grid-template-columns:1fr;
     padding:1.25rem 1.25rem;
@@ -1695,7 +1697,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
         <article class="news-item">
             <div class="news-left">
               <span class="news-date">June 2026</span>
-              <span class="badge b-new">New</span>
+              <span class="badge b-grant">Grant</span>
             </div>
             <div class="news-content">
               <p class="news-headline">Thank you Persistent Systems</p>
