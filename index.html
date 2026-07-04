@@ -233,14 +233,14 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 
 .intro-inner{
   display:grid;
-  grid-template-columns:190px 1fr;
-  gap:4rem;
+  grid-template-columns:230px 1fr;
+  gap:2rem;
   align-items:center;
 }
 
 .intro-photo{
-  width:190px;
-  height:190px;
+  width:230px;
+  height:230px;
   border-radius:12px;
   object-fit:cover;
   object-position:center;
@@ -255,8 +255,8 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 
 .intro-photo-wrap{
   position:relative;
-  width:190px;
-  height:190px;
+  width:230px;
+  height:230px;
   flex-shrink:0;
   border-radius:12px;
   overflow:hidden;
@@ -345,7 +345,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 }
 
 .intro-bio{
-  font-size:0.88rem;
+  font-size:1rem;
   color:var(--ink-2);
   line-height:1.75;
   text-align:justify;
@@ -557,17 +557,13 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 .news-content{}
 
 .news-headline{
-  font-size:0.96rem;
-  font-weight:700;
-  color:var(--ink);
-  line-height:1.5;
-  margin-bottom:0.4rem;
+  display:none;
 }
 
 .news-body{
-  font-size:0.84rem;
+  font-size:1rem;
   color:var(--ink-2);
-  line-height:1.65;
+  line-height:1.75;
 }
 
 .news-body em{font-style:italic;color:var(--ink-3)}
@@ -737,7 +733,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 }
 
 .pub-title{
-  font-size:0.92rem;
+  font-size:1rem;
   font-weight:700;
   color:var(--ink);
   line-height:1.5;
@@ -1397,7 +1393,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
     float:left;
     width:100px;
     height:100px;
-    margin:0 1.1rem 0.5rem 0;
+    margin:0 1rem 0.5rem 0;
   }
   .intro-inner::after{
     content:'';
@@ -1408,7 +1404,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
     text-align:left;
   }
   .intro-bio{
-    font-size:0.82rem;
+    font-size:1rem;
     line-height:1.68;
   }
 }
@@ -1881,8 +1877,8 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 
           <div class="student-card">
             <div class="student-initials">AK</div>
+            <p class="student-name"><strong>Abhinav Nagar</strong></p>
             <p class="student-level">Masters with Thesis</p>
-            <p class="student-name">Abhinav Nagar</p>
             <p class="student-topic">Multi-agent coordination and emergent communication in LLM-based autonomous systems.</p>
             <div class="student-tags">
               <span class="stag">Agentic AI</span>
@@ -1893,8 +1889,8 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 
           <div class="student-card">
             <div class="student-initials">AS</div>
+            <p class="student-name"><strong>Ayushman Sarkar</strong></p>
             <p class="student-level">Undergraduate</p>
-            <p class="student-name">Ayushman Sarkar</p>
             <p class="student-topic">Information extraction and structured prediction over heterogeneous scientific documents.</p>
             <div class="student-tags">
               <span class="stag">NLP</span>
@@ -1905,8 +1901,8 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 
           <div class="student-card">
             <div class="student-initials">MK</div>
+            <p class="student-name"><strong>Mohit Khalote</strong></p>
             <p class="student-level">Undergraduate</p>
-            <p class="student-name">Mohit Khalote</p>
             <p class="student-topic">Cross-lingual transfer and low-resource NLP for underrepresented African languages.</p>
             <div class="student-tags">
               <span class="stag">NLP</span>
