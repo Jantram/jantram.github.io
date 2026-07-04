@@ -779,10 +779,19 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
 }
 
 .pub-authors{
-  font-size:0.78rem;
+  font-size:clamp(0.62rem, 1.1vw, 0.78rem);
   color:var(--ink-2);
   margin-bottom:0.2rem;
-  overflow-wrap:break-word;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  min-width:0;
+  cursor:default;
+}
+.pub-authors:hover{
+  white-space:normal;
+  overflow:visible;
+  text-overflow:unset;
 }
 
 .pub-authors strong{color:var(--ink);font-weight:700}
@@ -1419,6 +1428,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
     min-width:0;
   }
   .pub-item > div{min-width:0}
+  .pub-authors{font-size:clamp(0.6rem, 3.2vw, 0.76rem)}
   .pub-year{width:fit-content;padding:0.3rem 0.7rem;margin-bottom:0.65rem}
   .pub-controls{gap:0.4rem}
   .pub-btn{font-size:0.67rem;padding:0.3rem 0.7rem}
@@ -1892,7 +1902,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
               <p class="demo-desc">Inspect multi-step reasoning chains produced by sandboxed local agents using structured querying. Upload a task trace and explore decision points, tool calls, and backtracking behavior interactively.</p>
               <div class="demo-footer">
                 <span class="demo-status ds-soon">Coming soon</span>
-                <a href="mailto:ritesh@cse.iitkgp.ac.in" class="demo-link">Notify me <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                <button class="demo-link notify-me-btn" data-mailto="mailto:ritesh@cse.iitkgp.ac.in" type="button">Notify me <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
               </div>
             </div>
           </div>
@@ -1909,7 +1919,7 @@ body{font-family:'Comic Neue',cursive;background:var(--bg);color:var(--ink);line
               <p class="demo-desc">Interactive playground to test the robustness of multi-agent communication channels.</p>
               <div class="demo-footer">
                 <span class="demo-status ds-soon">Coming soon</span>
-                <a href="mailto:ritesh@cse.iitkgp.ac.in" class="demo-link">Notify me <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                <button class="demo-link notify-me-btn" data-mailto="mailto:ritesh@cse.iitkgp.ac.in" type="button">Notify me <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
               </div>
             </div>
           </div>
@@ -2600,6 +2610,185 @@ function playSoftWhoosh() {
   }
 })();
 
+</script>
+
+<!-- ─── NOTIFY ME WARNING MODAL ─── -->
+<div id="notifyModal" role="dialog" aria-modal="true" aria-labelledby="notifyModalTitle" style="display:none">
+  <div class="notify-backdrop"></div>
+  <div class="notify-box">
+    <div class="notify-icon-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    </div>
+    <h3 class="notify-title" id="notifyModalTitle">Opening your email client</h3>
+    <p class="notify-body">This will open an <strong>external link</strong> to draft a message to the PI via your default email app. No data is sent automatically.</p>
+    <div class="notify-actions">
+      <button class="notify-btn notify-cancel" id="notifyCancel" type="button">Cancel</button>
+      <button class="notify-btn notify-proceed" id="notifyProceed" type="button">Open email app</button>
+    </div>
+  </div>
+</div>
+
+<style>
+/* ─── NOTIFY ME BTN RESET ─── */
+.notify-me-btn{
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:inherit;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+}
+
+/* ─── MODAL BACKDROP ─── */
+#notifyModal{
+  position:fixed;
+  inset:0;
+  z-index:9000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:1rem;
+}
+#notifyModal.hidden{display:none}
+
+.notify-backdrop{
+  position:absolute;
+  inset:0;
+  background:rgba(30,30,36,0.45);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+  animation:notifyFadeIn 0.18s ease;
+}
+
+/* ─── MODAL BOX ─── */
+.notify-box{
+  position:relative;
+  z-index:1;
+  background:var(--white);
+  border-radius:16px;
+  padding:2rem 2rem 1.6rem;
+  max-width:380px;
+  width:100%;
+  box-shadow:0 20px 60px rgba(30,30,36,0.22), 0 4px 16px rgba(30,30,36,0.12);
+  animation:notifySlideUp 0.22s cubic-bezier(.34,1.56,.64,1);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:0.9rem;
+}
+
+/* ─── ICON ─── */
+.notify-icon-wrap{
+  width:48px;height:48px;
+  border-radius:50%;
+  background:var(--amber-lt);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.notify-icon-wrap svg{
+  width:22px;height:22px;
+  stroke:var(--amber);
+}
+
+/* ─── COPY ─── */
+.notify-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1rem;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.25;
+}
+.notify-body{
+  font-family:'Comic Neue',cursive;
+  font-size:0.82rem;
+  color:var(--ink-3);
+  line-height:1.65;
+  max-width:300px;
+}
+.notify-body strong{color:var(--ink-2);font-weight:700}
+
+/* ─── ACTIONS ─── */
+.notify-actions{
+  display:flex;
+  gap:0.7rem;
+  width:100%;
+  margin-top:0.4rem;
+}
+.notify-btn{
+  flex:1;
+  padding:0.6rem 1rem;
+  border-radius:8px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:0.78rem;
+  font-weight:600;
+  letter-spacing:0.03em;
+  cursor:pointer;
+  transition:background 0.14s, color 0.14s, border-color 0.14s, transform 0.1s;
+  border:none;
+}
+.notify-btn:active{transform:scale(0.97)}
+.notify-cancel{
+  background:var(--bg-2);
+  color:var(--ink-2);
+  border:1px solid var(--rule-2);
+}
+.notify-cancel:hover{background:var(--rule-2);color:var(--ink)}
+.notify-proceed{
+  background:var(--blue);
+  color:var(--white);
+}
+.notify-proceed:hover{background:var(--ink-2)}
+
+/* ─── ANIMATIONS ─── */
+@keyframes notifyFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes notifySlideUp{from{opacity:0;transform:translateY(18px) scale(0.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+</style>
+
+<script>
+(function(){
+  var modal     = document.getElementById('notifyModal');
+  var backdrop  = modal.querySelector('.notify-backdrop');
+  var cancelBtn = document.getElementById('notifyCancel');
+  var proceedBtn= document.getElementById('notifyProceed');
+  var pendingHref = null;
+
+  function openModal(href){
+    pendingHref = href;
+    modal.style.display = 'flex';
+    proceedBtn.focus();
+  }
+
+  function closeModal(){
+    modal.style.display = 'none';
+    pendingHref = null;
+  }
+
+  // Trigger on every "Notify me" button
+  document.querySelectorAll('.notify-me-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      openModal(btn.getAttribute('data-mailto'));
+    });
+  });
+
+  cancelBtn.addEventListener('click', closeModal);
+
+  proceedBtn.addEventListener('click', function(){
+    if(pendingHref) window.location.href = pendingHref;
+    closeModal();
+  });
+
+  // Click outside box closes modal
+  backdrop.addEventListener('click', closeModal);
+
+  // Escape key closes modal
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.style.display !== 'none') closeModal();
+  });
+})();
 </script>
 
 <script>(function(){let tip=document.createElement("div");tip.id="globalSponsorTooltip";Object.assign(tip.style,{position:"fixed",padding:"6px 10px",background:"rgba(0,0,0,.85)",color:"#fff",borderRadius:"6px",fontSize:"13px",pointerEvents:"none",zIndex:99999,opacity:0,transition:"opacity .2s"});document.body.appendChild(tip);let t;function show(item){clearTimeout(t);let n=item.getAttribute('data-name')||item.querySelector('img')?.alt||'';if(!n)return;tip.textContent=n;let r=item.getBoundingClientRect();tip.style.left=(r.left+r.width/2-tip.offsetWidth/2)+'px';tip.style.top=(r.top-30)+'px';tip.style.opacity=1;t=setTimeout(()=>tip.style.opacity=0,2500);}document.addEventListener('mouseover',e=>{let it=e.target.closest('.sponsor-item');if(it)show(it);});document.addEventListener('click',e=>{let it=e.target.closest('.sponsor-item');if(it){e.stopPropagation();show(it);}});const mo=new MutationObserver(()=>{document.querySelectorAll('.sponsor-item').forEach(it=>{if(!it.dataset.name){let a=it.querySelector('img')?.alt;if(a)it.dataset.name=a;}})});mo.observe(document.body,{childList:true,subtree:true});})();</script></body>
