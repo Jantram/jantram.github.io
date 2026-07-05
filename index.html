@@ -2326,6 +2326,9 @@ document.querySelectorAll('.pub-btn').forEach(btn => {
       animation: secSlideIn 0.55s cubic-bezier(0.25, 1, 0.4, 1) both;
       will-change: transform, opacity;
     }
+    section.section.sec-entering .section-footer {
+      display: none !important;
+    }
 
     /* Desktop: pill hidden, sidebar-footer hidden */
     @media (min-width: 861px) {
@@ -2422,9 +2425,12 @@ document.querySelectorAll('.pub-btn').forEach(btn => {
     sections.forEach(s => s.classList.remove('sec-active'));
     target.classList.add('sec-active');
 
-    // Scroll main container back to top
+    // Scroll main container and window back to top
     const mainEl = document.getElementById('main-scroll');
     if (mainEl) mainEl.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
 
     if (animate) {
       // Play entrance animation
