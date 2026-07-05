@@ -197,7 +197,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 }
 
 .sidebar-footer{
-  padding:0.65rem 1.75rem;
+  padding:1.25rem 1.75rem;
   border-top:1px solid var(--rule);
 }
 
@@ -634,7 +634,7 @@ button.scholar-link-btn{
   display:flex;
   align-items:center;
   gap:1.1rem;
-  padding:0.75rem 3.5rem;
+  padding:1.75rem 3.5rem;
   border-top:1px solid var(--rule);
   background:var(--white);
   margin-top:auto;
@@ -648,17 +648,21 @@ button.scholar-link-btn{
     right: 0;
     z-index: 15;
     margin-top: 0;
+    display: none;
+  }
+  .sec-active .section-footer {
+    display: flex;
   }
   /* Add bottom padding to prevent content from hiding behind fixed footer */
   .section-body,
   .intro-news-block,
   .intro-inner {
-    padding-bottom: calc(3.5rem + 44px);
+    padding-bottom: calc(3.5rem + 72px);
   }
 }
 .section-footer-logo{
-  width:28px;
-  height:28px;
+  width:36px;
+  height:36px;
   flex-shrink:0;
   border-radius:6px;
   overflow:hidden;
