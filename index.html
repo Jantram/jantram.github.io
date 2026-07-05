@@ -639,6 +639,23 @@ button.scholar-link-btn{
   background:var(--white);
   margin-top:auto;
 }
+
+@media (min-width: 861px) {
+  .section-footer {
+    position: fixed;
+    bottom: 0;
+    left: 260px;
+    right: 0;
+    z-index: 15;
+    margin-top: 0;
+  }
+  /* Add bottom padding to prevent content from hiding behind fixed footer */
+  .section-body,
+  .intro-news-block,
+  .intro-inner {
+    padding-bottom: calc(3.5rem + 72px);
+  }
+}
 .section-footer-logo{
   width:36px;
   height:36px;
