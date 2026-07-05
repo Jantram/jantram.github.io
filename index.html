@@ -554,6 +554,20 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 }
 .section-meta-link:hover{color:var(--ink);border-color:var(--ink-3)}
 
+button.scholar-link-btn{
+  background:none;
+  border:none;
+  border-bottom:1px solid var(--blue-mid);
+  cursor:pointer;
+  font-family:'Inter',sans-serif;
+  font-size:0.7rem;
+  font-weight:600;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:0 0 1px;
+  display:inline;
+}
+
 /* Per-section header accent colors */
 /* #newsHeader removed — news merged into About Us */
 
@@ -2005,7 +2019,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
     <section class="section" id="publications">
       <div class="section-header">
         <h2 class="section-heading">Selected Publications</h2>
-        <a href="https://scholar.google.com/citations?hl=en&user=6FE__csAAAAJ&view_op=list_works&sortby=pubdate" class="section-meta section-meta-link">Expanded list of publications ↗</a>
+        <button id="scholarLink" data-href="https://scholar.google.com" class="section-meta section-meta-link scholar-link-btn">Expanded list of publications ↗</button>
       </div>
       <div class="section-body">
 
@@ -3133,7 +3147,8 @@ function playSoftWhoosh() {
 }
 
 /* ─── MODAL BACKDROP ─── */
-#notifyModal{
+#notifyModal,
+#scholarModal{
   position:fixed;
   inset:0;
   z-index:9000;
@@ -3142,7 +3157,8 @@ function playSoftWhoosh() {
   justify-content:center;
   padding:1rem;
 }
-#notifyModal.hidden{display:none}
+#notifyModal.hidden,
+#scholarModal.hidden{display:none}
 
 .notify-backdrop{
   position:absolute;
@@ -3282,5 +3298,60 @@ function playSoftWhoosh() {
 })();
 </script>
 
-<script>(function(){let tip=document.createElement("div");tip.id="globalSponsorTooltip";Object.assign(tip.style,{position:"fixed",padding:"6px 10px",background:"rgba(0,0,0,.85)",color:"#fff",borderRadius:"6px",fontSize:"13px",pointerEvents:"none",zIndex:99999,opacity:0,transition:"opacity .2s"});document.body.appendChild(tip);let t;function show(item){clearTimeout(t);let n=item.getAttribute('data-name')||item.querySelector('img')?.alt||'';if(!n)return;tip.textContent=n;let r=item.getBoundingClientRect();tip.style.left=(r.left+r.width/2-tip.offsetWidth/2)+'px';tip.style.top=(r.top-30)+'px';tip.style.opacity=1;t=setTimeout(()=>tip.style.opacity=0,2500);}document.addEventListener('mouseover',e=>{let it=e.target.closest('.sponsor-item');if(it)show(it);});document.addEventListener('click',e=>{let it=e.target.closest('.sponsor-item');if(it){e.stopPropagation();show(it);}});const mo=new MutationObserver(()=>{document.querySelectorAll('.sponsor-item').forEach(it=>{if(!it.dataset.name){let a=it.querySelector('img')?.alt;if(a)it.dataset.name=a;}})});mo.observe(document.body,{childList:true,subtree:true});})();</script></body>
+<script>(function(){let tip=document.createElement("div");tip.id="globalSponsorTooltip";Object.assign(tip.style,{position:"fixed",padding:"6px 10px",background:"rgba(0,0,0,.85)",color:"#fff",borderRadius:"6px",fontSize:"13px",pointerEvents:"none",zIndex:99999,opacity:0,transition:"opacity .2s"});document.body.appendChild(tip);let t;function show(item){clearTimeout(t);let n=item.getAttribute('data-name')||item.querySelector('img')?.alt||'';if(!n)return;tip.textContent=n;let r=item.getBoundingClientRect();tip.style.left=(r.left+r.width/2-tip.offsetWidth/2)+'px';tip.style.top=(r.top-30)+'px';tip.style.opacity=1;t=setTimeout(()=>tip.style.opacity=0,2500);}document.addEventListener('mouseover',e=>{let it=e.target.closest('.sponsor-item');if(it)show(it);});document.addEventListener('click',e=>{let it=e.target.closest('.sponsor-item');if(it){e.stopPropagation();show(it);}});const mo=new MutationObserver(()=>{document.querySelectorAll('.sponsor-item').forEach(it=>{if(!it.dataset.name){let a=it.querySelector('img')?.alt;if(a)it.dataset.name=a;}})});mo.observe(document.body,{childList:true,subtree:true});})();</script>
+<!-- ─── SCHOLAR WARNING MODAL ─── -->
+<div id="scholarModal" role="dialog" aria-modal="true" aria-labelledby="scholarModalTitle" style="display:none">
+  <div class="notify-backdrop"></div>
+  <div class="notify-box">
+    <div class="notify-icon-wrap" style="background:var(--blue-lt)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;stroke:var(--blue)"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </div>
+    <h3 class="notify-title" id="scholarModalTitle">Leaving to Google Scholar</h3>
+    <p class="notify-body">This will open the <strong>full publication list</strong> on Google Scholar in a new tab. You can come back here any time.</p>
+    <div class="notify-actions">
+      <button class="notify-btn notify-cancel" id="scholarCancel" type="button">Cancel</button>
+      <button class="notify-btn notify-proceed" id="scholarProceed" type="button">Open Google Scholar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var modal      = document.getElementById('scholarModal');
+  var backdrop   = modal.querySelector('.notify-backdrop');
+  var cancelBtn  = document.getElementById('scholarCancel');
+  var proceedBtn = document.getElementById('scholarProceed');
+  var trigger    = document.getElementById('scholarLink');
+  var pendingHref = null;
+
+  function openModal(href){
+    pendingHref = href;
+    modal.style.display = 'flex';
+    proceedBtn.focus();
+  }
+  function closeModal(){
+    modal.style.display = 'none';
+    pendingHref = null;
+  }
+
+  trigger.addEventListener('click', function(e){
+    e.preventDefault();
+    openModal(trigger.getAttribute('data-href'));
+  });
+
+  cancelBtn.addEventListener('click', closeModal);
+
+  proceedBtn.addEventListener('click', function(){
+    if(pendingHref) window.open(pendingHref, '_blank', 'noopener');
+    closeModal();
+  });
+
+  backdrop.addEventListener('click', closeModal);
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.style.display !== 'none') closeModal();
+  });
+})();
+</script>
+</body>
 </html>
