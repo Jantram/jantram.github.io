@@ -1780,6 +1780,10 @@ a.demo-link{border-bottom:1px solid currentColor}
 .skip-link:focus{transform:none}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
 .section-heading:focus,#main-scroll:focus{outline:none}
+.intro-cta{margin-top:1.25rem}
+.intro-cta a{display:inline-block;background:var(--blue);color:var(--white);font-weight:600;font-size:0.9rem;text-decoration:none;padding:0.65rem 1.2rem;border-radius:6px}
+.intro-cta a:hover{text-decoration:underline}
+@media (forced-colors:active){.intro-cta a{border:1px solid}}
 .sponsor-paused .sponsor-track,.sponsor-paused .sponsor-item{animation-play-state:paused}
 .marquee-toggle{display:block;margin:1.25rem auto 0;padding:0.45rem 1rem;border:1px solid var(--ink-3);border-radius:6px;background:none;color:var(--ink);font:600 0.72rem 'Inter',sans-serif;cursor:pointer}
 .marquee-toggle:hover{background:var(--bg-2)}
@@ -2150,7 +2154,7 @@ a.demo-link{border-bottom:1px solid currentColor}
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
           GitHub
         </a>
-        <a href="/agentic-ai-reliability/" class="topbar-link">Agent reliability</a>
+        <a href="/agentic-ai-reliability/" class="topbar-link">Work with us</a>
         <a href="mailto:ritesh@cse.iitkgp.ac.in" class="topbar-link" id="contactTopbarLink"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>Contact</a>
       </div>
     </div>
@@ -2172,7 +2176,8 @@ a.demo-link{border-bottom:1px solid currentColor}
         </div>
         <div class="intro-text">
           <p class="intro-bio">Jantram is a research group at IIT Kharagpur (IIT KGP). We work on agentic AI and applied machine learning, and <b>we are most interested in the places where stochastic models meet deterministic software.</b> We build systems that understand language, reason over complex inputs, and work well with people in the loop.</p>
-          <p class="intro-bio" style="margin-top:1rem">We study <a href="/agentic-ai-reliability/" style="color:var(--blue)">agentic AI reliability</a>: why agents fail, how to run them with site reliability engineering (SRE) practices, and how to build them inside a partner’s team as forward deployed engineers.</p>
+          <p class="intro-bio" style="margin-top:1rem">We study why AI agents fail, apply site reliability engineering (SRE) to keep them running, and build inside partners’ teams as forward deployed engineers.</p>
+          <p class="intro-cta"><a href="/agentic-ai-reliability/">Work with us</a></p>
         </div>
       </div>
 
