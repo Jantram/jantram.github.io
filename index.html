@@ -1269,7 +1269,7 @@ button.scholar-link-btn{
   box-shadow:0 1px 2px rgba(30,30,36,0.08);
 }
 
-.ds-live{background:#e0f2e9;color:#2e7d52}
+.ds-live{background:#e0f2e9;color:#1c5736}
 .ds-beta{background:var(--blue-lt);color:var(--blue)}
 
 /* ─── BACK TO TOP ─── */
@@ -1542,6 +1542,10 @@ button.scholar-link-btn{
 }
 
 .demo-link:hover{color:var(--ink)}
+a.demo-link{border-bottom:1px solid currentColor}
+.demo-links{display:flex;flex-wrap:wrap;gap:0.3rem 0.9rem}
+.demo-footer{flex-wrap:wrap}
+.news-body a{color:var(--blue)}
 .demo-link svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 /* ─── HAMBURGER BUTTON (hidden on desktop) ─── */
 .mob-topbar{
@@ -1864,7 +1868,8 @@ button.scholar-link-btn{
   .topbar-favicon-text{color:var(--ink)}
   .sidebar{background:var(--bg-2)}
   .mob-topbar{background:var(--bg-2)}
-  .sponsor-banner{background:var(--bg-2)}
+  /* A light strip keeps the sponsors' logos in their own colors */
+  .sponsor-banner{background:#f4f2ee}
   .pi-block{background:var(--bg)}
   .demo-bg-agent .demo-card-top{background:linear-gradient(135deg,#1a2535 0%,#1a2a3d 100%)}
   .demo-bg-nlp   .demo-card-top{background:linear-gradient(135deg,#192b1f 0%,#1a2e22 100%)}
@@ -1905,8 +1910,6 @@ button.scholar-link-btn{
   .section-meta-link:hover{color:var(--ink);border-color:var(--ink-3)}
   .back-to-top{background:var(--bg-2);border-color:var(--rule);color:var(--ink-2);box-shadow:0 8px 20px rgba(0,0,0,0.4)}
   .back-to-top:hover{background:var(--blue-lt);color:var(--blue);border-color:var(--blue-mid)}
-  .sponsor-item img{filter:invert(1) drop-shadow(0 1px 2px rgba(0,0,0,0.45)) brightness(0.92)}
-  .sponsor-item:hover img{filter:invert(1) drop-shadow(0 6px 10px rgba(0,0,0,0.6)) brightness(1)}
   .sponsor-item::before{background:var(--ink);color:var(--bg)}
   .sponsor-item::after{border-top-color:var(--ink)}
   .intro-photo-wrap::after{background:linear-gradient(135deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.25) 50%,rgba(255,255,255,0) 100%)}
@@ -2124,6 +2127,16 @@ button.scholar-link-btn{
 
         <article class="news-item">
             <div class="news-left">
+              <span class="news-date">October 2026</span>
+              <span class="badge b-pub">Software</span>
+            </div>
+            <div class="news-content">
+              <p class="news-body">We released an open-source <a href="https://github.com/Jantram/kolkata-puja-mcp-server">MCP server for Durga Puja in Kolkata</a>, built with our research intern Aman Basu.</p>
+            </div>
+        </article>
+
+        <article class="news-item">
+            <div class="news-left">
               <span class="news-date">June 2026</span>
               <span class="badge b-new">Sponsor</span>
             </div>
@@ -2262,6 +2275,27 @@ button.scholar-link-btn{
       </div>
       <div class="section-body">
         <div class="demos-grid" style="margin-top:2rem;">
+
+          <div class="demo-card demo-bg-agent">
+            <div class="demo-card-top">
+              <div class="demo-icon-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </div>
+              <span class="demo-banner-label">Agentic AI</span>
+            </div>
+            <div class="demo-card-body">
+              <h3 class="demo-name">Kolkata Durga Puja MCP Server</h3>
+              <p class="demo-desc">Lets AI assistants look up pandals, plan routes and check local advisories for Durga Puja in and around Kolkata. Open source, and built with our research intern Aman Basu.</p>
+              <div class="demo-footer">
+                <span class="demo-status ds-live">Available</span>
+                <div class="demo-links">
+                  <a class="demo-link" href="https://kolkata-puja-website.onrender.com/" aria-label="Website: Kolkata Durga Puja MCP Server">Website</a>
+                  <a class="demo-link" href="https://github.com/Jantram/kolkata-puja-mcp-server" aria-label="GitHub: Kolkata Durga Puja MCP Server">GitHub</a>
+                  <a class="demo-link" href="https://medium.com/@amanbasu20/an-open-source-mcp-server-for-kolkata-durga-puja-festival-a-unesco-intangible-cultural-heritage-of-652b481303d8" aria-label="Blog: Kolkata Durga Puja MCP Server">Blog</a>
+                </div>
+              </div>
+            </div>
+          </div>
 
           <div class="demo-card demo-bg-agent">
             <div class="demo-card-top">
