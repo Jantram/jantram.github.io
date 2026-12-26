@@ -11,13 +11,13 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agentic AI Reliability, Failures and SRE | Jantram</title>
-<meta name="description" content="Why AI agents fail in daily use, what to ask before launch, and how to work with Jantram, a research group at IIT Kharagpur, India, on SRE and forward deployed engineering.">
+<title>Why AI Agents Fail in Production: AI Agent Reliability | Jantram</title>
+<meta name="description" content="Why AI agents fail in production, what to ask before launch, and SRE for AI agents. A short guide from Jantram, an AI research lab at IIT Kharagpur, India.">
 <link rel="canonical" href="https://jantram.github.io/agentic-ai-reliability/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta property="og:title" content="Agentic AI Reliability, Failures and SRE">
+<meta property="og:title" content="AI agent reliability: why agents fail in production">
 <meta property="og:site_name" content="Jantram">
-<meta property="og:description" content="Why AI agents fail in daily use, what to ask before launch, and how to work with us.">
+<meta property="og:description" content="Why AI agents fail in production, what to ask before launch, and SRE for AI agents. A short guide from Jantram, an AI research lab at IIT Kharagpur, India.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://jantram.github.io/agentic-ai-reliability/">
 <meta property="og:image" content="https://jantram.github.io/images/jantram-card.png">
@@ -30,76 +30,67 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#1e1e24;--ink-3:#444458;--bg:#f0eeea;--card:#fff;--rule:#d0cdc8;--blue:#2a4a70;--blue-lt:#dde6f2}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#f0ede8;--ink-3:#c8c5d0;--bg:#141418;--card:#1f1f27;--rule:#3a3a48;--blue:#a3c8e6;--blue-lt:#1a2a3d}}
-html{font-size:112.5%}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
-a{color:var(--blue);text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
-main:focus{outline:none}
-.skip{position:absolute;left:1rem;top:-5rem;background:var(--card);padding:.6rem 1rem;z-index:2}
-.skip:focus{top:1rem}
-.bar{background:var(--card);border-bottom:1px solid var(--rule)}
-.bar>div,main,footer{max-width:46rem;margin:0 auto;padding-inline:1.25rem}
-.bar>div{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;align-items:center;justify-content:space-between;padding-block:.75rem}
-.brand{font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;padding:.35rem 0}
-.bar ul{display:flex;flex-wrap:wrap;gap:0 1.25rem;list-style:none}
-.bar li a{display:inline-block;padding:.5rem 0;font-size:.9rem}
-main{padding-block:3rem 2rem}
-h1{font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:1rem;text-wrap:balance}
-h2{font-size:1.45rem;line-height:1.3;margin:3rem 0 .8rem;text-wrap:balance}
-p,main ul,main ol,dl{margin-bottom:1rem}
-.lede{font-size:1.15rem}
-.small{color:var(--ink-3);font-size:.88rem}
-main ul,main ol{padding-left:1.3rem}
-main li{margin-bottom:.5rem}
-dt{font-weight:600;margin-top:.8rem}
-.contact{background:var(--blue-lt);border-radius:8px;padding:1.5rem;margin-top:3rem}
-.contact h2{margin-top:0}
-.contact p:last-child{margin-bottom:0}
-.btn{display:inline-block;background:var(--blue);color:var(--card);font-weight:600;text-decoration:none;padding:.65rem 1.2rem;border-radius:6px;overflow-wrap:anywhere}
-.btn:hover{text-decoration:underline}
-footer{border-top:1px solid var(--rule);padding-block:1.5rem 2.5rem;font-size:.9rem}
-@media (forced-colors:active){.btn,.contact{border:1px solid}}
-@media print{.bar,.skip{display:none}}
-sup{line-height:0}sup a{display:inline-block;padding:.6rem .3rem .6rem .1rem;text-decoration:none}
-.notes{font-size:1rem}
-</style>
+<link rel="stylesheet" href="/pages.css">
 <script>
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","xg5buy0set");
 </script>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://jantram.github.io/agentic-ai-reliability/#article",
+   "headline": "AI agent reliability: why agents fail in production",
+   "description": "Why AI agents fail in production, what to ask before launch, and SRE for AI agents. A short guide from Jantram, an AI research lab at IIT Kharagpur, India.",
+   "url": "https://jantram.github.io/agentic-ai-reliability/",
+   "mainEntityOfPage": "https://jantram.github.io/agentic-ai-reliability/",
+   "image": "https://jantram.github.io/images/jantram-card.png",
+   "datePublished": "2026-12-26",
+   "dateModified": "2026-12-27",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://jantram.github.io/#website"
+   },
+   "author": {
+    "@type": "ResearchOrganization",
+    "@id": "https://jantram.github.io/#organization",
+    "name": "Jantram",
+    "url": "https://jantram.github.io/"
+   },
+   "publisher": {
+    "@id": "https://jantram.github.io/#organization"
+   },
+   "about": [
+    "Agentic AI reliability",
+    "AI agent failures",
+    "Site reliability engineering",
+    "Forward deployed engineering"
+   ],
+   "citation": [
+    "https://arxiv.org/abs/2602.16666",
+    "https://arxiv.org/abs/2503.13657",
+    "https://arxiv.org/abs/2605.01604"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
     {
-      "@type": "TechArticle",
-      "@id": "https://jantram.github.io/agentic-ai-reliability/#article",
-      "headline": "Agentic AI reliability",
-      "description": "Why AI agents fail in daily use, what to ask before launch, and how to work with us.",
-      "url": "https://jantram.github.io/agentic-ai-reliability/",
-      "mainEntityOfPage": "https://jantram.github.io/agentic-ai-reliability/",
-      "image": "https://jantram.github.io/images/jantram-card.png",
-      "datePublished": "2026-12-26",
-      "dateModified": "2026-12-26",
-      "inLanguage": "en",
-      "isPartOf": {"@id": "https://jantram.github.io/#website"},
-      "author": {"@type": "ResearchOrganization", "@id": "https://jantram.github.io/#organization", "name": "Jantram", "url": "https://jantram.github.io/"},
-      "publisher": {"@id": "https://jantram.github.io/#organization"},
-      "about": ["Agentic AI reliability", "AI agent failures", "Site reliability engineering", "Forward deployed engineering"],
-      "citation": ["https://arxiv.org/abs/2602.16666", "https://arxiv.org/abs/2503.13657", "https://arxiv.org/abs/2605.01604"]
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Jantram",
+     "item": "https://jantram.github.io/"
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Jantram", "item": "https://jantram.github.io/"},
-        {"@type": "ListItem", "position": 2, "name": "Agentic AI reliability", "item": "https://jantram.github.io/agentic-ai-reliability/"}
-      ]
+     "@type": "ListItem",
+     "position": 2,
+     "name": "AI agent reliability",
+     "item": "https://jantram.github.io/agentic-ai-reliability/"
     }
-  ]
+   ]
+  }
+ ]
 }
 </script>
 </head>
@@ -108,19 +99,19 @@ sup{line-height:0}sup a{display:inline-block;padding:.6rem .3rem .6rem .1rem;tex
 <header class="bar"><div>
   <a class="brand" href="/">Jantram</a>
   <nav aria-label="Site"><ul>
-    <li><a href="/#about">About</a></li>
-    <li><a href="/#publications">Publications</a></li>
-    <li><a href="/#demos">Demos</a></li>
-    <li><a href="#work-with-us">Contact</a></li>
+    <li><a href="/research/">Research</a></li>
+    <li><a href="/agentic-ai-reliability/" aria-current="page">Reliability</a></li>
+    <li><a href="/join/">Join us</a></li>
+    <li><a href="mailto:ritesh@cse.iitkgp.ac.in">Contact</a></li>
   </ul></nav>
 </div></header>
 
 <main id="main" tabindex="-1">
-<h1>Agentic AI reliability</h1>
-<p class="lede">An AI agent can do well in a demo and still fail in daily use. Jantram, a research group at IIT Kharagpur in India, studies why, and builds more dependable agents with partners.</p>
+<h1>AI agent reliability: why agents fail in production</h1>
+<p class="lede">An AI agent can do well in a demo and still fail in production, when real people use it. Jantram, a <a href="/research/">research lab at IIT Kharagpur</a> in India, studies why, and builds more dependable agents with partners.</p>
 <p><a class="btn" href="#work-with-us">Work with us</a></p>
 
-<h2 id="failures">Why agents fail</h2>
+<h2 id="failures">Why AI agents fail</h2>
 <p>Small errors add up. An agent that gets each step right 95% of the time will finish a 20-step task only about 36% of the time.<sup><a href="#note-1" aria-label="Note 1">1</a></sup> Newer models don’t fix this by themselves: a 2026 study of 15 models found them much more capable, but only slightly more reliable.<sup><a href="#note-2" aria-label="Note 2">2</a></sup></p>
 <p>Common causes:<sup><a href="#note-3" aria-label="Note 3">3</a></sup></p>
 <ul>
@@ -133,7 +124,7 @@ sup{line-height:0}sup a{display:inline-block;padding:.6rem .3rem .6rem .1rem;tex
 <h2 id="what-we-do">What we do</h2>
 <dl>
   <dt>Find out why agents fail</dt><dd>We research how agents break, how to test them and how they can recover.</dd>
-  <dt>Keep them running</dt><dd>We apply site reliability engineering (SRE) to agents: clear targets, monitoring and a plan for when something goes wrong.</dd>
+  <dt>Keep them running: SRE for AI agents</dt><dd>We apply site reliability engineering (SRE) to agents: clear targets, monitoring and a plan for when something goes wrong.</dd>
   <dt>Build with your team</dt><dd>Our members work inside a partner’s team. This is called forward deployed engineering.</dd>
 </dl>
 
@@ -152,7 +143,7 @@ sup{line-height:0}sup a{display:inline-block;padding:.6rem .3rem .6rem .1rem;tex
   <li><strong>Product teams:</strong> bring us a problem or a project.</li>
   <li><strong>Recruiters:</strong> see our <a href="/#students">members</a>, <a href="/#demos">software</a> and <a href="/#publications">papers</a>.</li>
   <li><strong>Researchers:</strong> start a collaboration.</li>
-  <li><strong>Students:</strong> join us, or apply for an internship.</li>
+  <li><strong>Students:</strong> see <a href="/join/">how to join us</a>.</li>
 </ul>
 <p><a class="btn" href="mailto:ritesh@cse.iitkgp.ac.in?subject=Working%20with%20Jantram" aria-label="Email ritesh@cse.iitkgp.ac.in">ritesh@cse.iitkgp.ac.in</a></p>
 </section>
