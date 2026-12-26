@@ -1549,34 +1549,10 @@ a.demo-link{border-bottom:1px solid currentColor}
 .demo-footer{flex-wrap:wrap}
 .news-body a{color:var(--blue)}
 .demo-link svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-/* ─── HAMBURGER BUTTON (hidden on desktop) ─── */
+/* ─── MOBILE TOP BAR (hidden on desktop) ─── */
 .mob-topbar{
   display:none;
 }
-.hamburger{
-  background:none;
-  border:none;
-  cursor:pointer;
-  padding:0.5rem;
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-  border-radius:6px;
-  transition:background 0.14s;
-}
-.hamburger:hover{background:var(--bg)}
-.hamburger span{
-  display:block;
-  width:22px;
-  height:2px;
-  background:var(--ink);
-  border-radius:2px;
-  transition:transform 0.28s cubic-bezier(.4,0,.2,1), opacity 0.2s;
-  transform-origin:center;
-}
-.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
-.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* ─── MOBILE TOPBAR ACTIONS ─── */
 .mob-topbar-actions{
@@ -1600,19 +1576,6 @@ a.demo-link{border-bottom:1px solid currentColor}
   height:18px;
 }
 .mob-topbar-link:hover{background:var(--bg);color:var(--ink)}
-
-/* ─── SIDEBAR OVERLAY (mobile) ─── */
-.sidebar-overlay{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,0.38);
-  z-index:199;
-  opacity:0;
-  pointer-events:none;
-  transition:opacity 0.28s ease;
-}
-.sidebar-overlay.visible{opacity:1;pointer-events:auto}
 
 @media(max-width:860px){
   .shell{grid-template-columns:1fr}
@@ -1647,47 +1610,19 @@ a.demo-link{border-bottom:1px solid currentColor}
     display:block;
   }
 
-  /* Sidebar becomes a slide-in drawer */
-  .sidebar{
-    position:fixed;
-    top:0;
-    left:0;
-    height:100vh;
-    width:80vw;
-    max-width:300px;
-    z-index:200;
-    transform:translateX(-100%);
-    visibility:hidden;
-    transition:transform 0.3s cubic-bezier(.4,0,.2,1), visibility 0.3s;
-    border-right:1px solid var(--rule);
-    overflow-y:auto;
-    box-shadow:none;
-  }
-  .sidebar.open{
-    visibility:visible; transition:transform 0.3s cubic-bezier(.4,0,.2,1);
-    transform:translateX(0);
-    box-shadow:4px 0 24px rgba(0,0,0,0.18);
-  }
-
-  /* Overlay visible when drawer open */
-  .sidebar-overlay{display:block}
+  /* Phones use the bottom bar instead of the sidebar */
+  .sidebar{display:none}
 
   /* On mobile, main scrolls with the page — not as its own container.
-     This is critical so position:fixed sidebar/overlay work correctly. */
+     This keeps the fixed top and bottom bars in place. */
   .main{
     overflow-y:visible;
     height:auto;
     padding-top:56px;
   }
-  /* Sidebar is fixed — remove it from grid flow so it doesn't push main down */
   .shell{
     display:block;
   }
-
-  .sidebar-top{padding:1.5rem}
-  .sidebar-nav{flex-direction:column;padding:1rem 1.25rem}
-  .nav-section-label{display:block}
-  .nav-link{font-size:0.9rem;padding:0.75rem 0.9rem}
 
   .topbar{display:none}
   .section-header{
@@ -1780,6 +1715,9 @@ a.demo-link{border-bottom:1px solid currentColor}
 .skip-link:focus{transform:none}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
 .section-heading:focus,#main-scroll:focus{outline:none}
+.intro-pi{display:none;margin-top:1rem}
+.intro-pi a{color:var(--blue);text-underline-offset:3px}
+@media(max-width:860px){.intro-pi{display:block}}
 .intro-cta{margin-top:1.25rem}
 .intro-cta a{display:inline-block;background:var(--blue);color:var(--white);font-weight:600;font-size:0.9rem;text-decoration:none;padding:0.65rem 1.2rem;border-radius:6px}
 .intro-cta a:hover{text-decoration:underline}
@@ -1788,13 +1726,11 @@ a.demo-link{border-bottom:1px solid currentColor}
 .marquee-toggle{display:block;margin:1.25rem auto 0;padding:0.45rem 1rem;border:1px solid var(--ink-3);border-radius:6px;background:none;color:var(--ink);font:600 0.72rem 'Inter',sans-serif;cursor:pointer}
 .marquee-toggle:hover{background:var(--bg-2)}
 @media(max-width:860px){
-  .mob-topbar:has(.hamburger.open){z-index:200}
   .mob-topbar{padding-top:6px;padding-bottom:5px}
-  .mob-topbar-link,.hamburger{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+  .mob-topbar-link{min-width:44px;min-height:44px;align-items:center;justify-content:center}
 }
 /* Windows high-contrast mode drops background colors, so draw these with system ones */
 @media(forced-colors:active){
-  .hamburger span{forced-color-adjust:none;background:ButtonText}
   .nav-link.active,.pub-btn.active,.msn-btn.msn-active{outline:2px solid Highlight}
 }
 
@@ -1922,7 +1858,6 @@ a.demo-link{border-bottom:1px solid currentColor}
   .intro-photo-wrap{box-shadow:0 8px 28px rgba(0,0,0,0.45),0 2px 8px rgba(0,0,0,0.3)}
   .intro-photo-wrap:hover{box-shadow:0 16px 44px rgba(0,0,0,0.6),0 4px 12px rgba(0,0,0,0.35)}
   .mob-topbar-title{color:var(--ink)}
-  .hamburger span{background:var(--ink)}
   .mob-topbar-logo svg text{fill:var(--ink)}
   .flip-back{background:var(--bg-2)}
   .sponsor-thankyou,.news-lastupdated{color:var(--ink-2)}
@@ -2099,18 +2034,10 @@ a.demo-link{border-bottom:1px solid currentColor}
       <a href="mailto:ritesh@cse.iitkgp.ac.in" class="mob-topbar-link" aria-label="Contact">
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
       </a>
-      <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileSidebar">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
     </div>
   </header>
 
-  <!-- Overlay backdrop -->
-  <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-  <aside class="sidebar" id="mobileSidebar" aria-label="Lab and sections">
+  <aside class="sidebar" aria-label="Lab and sections">
     <div class="sidebar-top">
       <div class="pi-block">
         <p class="pi-label">Principal Investigator</p>
@@ -2177,6 +2104,7 @@ a.demo-link{border-bottom:1px solid currentColor}
         <div class="intro-text">
           <p class="intro-bio">Jantram is a research group at IIT Kharagpur (IIT KGP). We work on agentic AI and applied machine learning, and <b>we are most interested in the places where stochastic models meet deterministic software.</b> We build systems that understand language, reason over complex inputs, and work well with people in the loop.</p>
           <p class="intro-bio" style="margin-top:1rem">We study why AI agents fail, apply site reliability engineering (SRE) to keep them running, and build inside partners’ teams as forward deployed engineers.</p>
+          <p class="intro-bio intro-pi">Led by <a href="https://sarkhelritesh.github.io/">Dr. Ritesh Sarkhel</a></p>
           <p class="intro-cta"><a href="/agentic-ai-reliability/">Work with us</a></p>
         </div>
       </div>
@@ -2784,7 +2712,7 @@ document.querySelectorAll('.pub-btn').forEach(btn => {
       pill.appendChild(btn);
     });
 
-    document.body.appendChild(pill);
+    document.getElementById('main-scroll').before(pill);
   }
 
   // ── Mobile: update pill active on scroll ──
@@ -3195,70 +3123,6 @@ function playSoftWhoosh() {
   badges.forEach(function(b){ io.observe(b); });
 })();
 
-// ─── MOBILE SIDEBAR DRAWER ───
-(function() {
-  const btn = document.getElementById('hamburgerBtn');
-  const sidebar = document.getElementById('mobileSidebar');
-  const overlay = document.getElementById('sidebarOverlay');
-  if (!btn || !sidebar || !overlay) return;
-
-  function openSidebar() {
-    sidebar.classList.add('open');
-    overlay.classList.add('visible');
-    btn.classList.add('open');
-    btn.setAttribute('aria-expanded', 'true');
-    document.getElementById('main-scroll').inert = true;
-    sidebar.querySelector('a').focus();
-    // Lock scroll on both body and html to prevent background scroll
-    document.documentElement.style.overflow = 'hidden';
-    document.body.style.overflow = 'hidden';
-  }
-  function closeSidebar() {
-    if (sidebar.classList.contains('open')) btn.focus();
-    document.getElementById('main-scroll').inert = false;
-    sidebar.classList.remove('open');
-    overlay.classList.remove('visible');
-    btn.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-    document.documentElement.style.overflow = '';
-    document.body.style.overflow = '';
-  }
-
-  btn.addEventListener('click', () => {
-    sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
-  });
-  overlay.addEventListener('click', closeSidebar);
-
-  // Close drawer when a nav link is tapped on mobile, and scroll to section
-  sidebar.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', e => {
-      if (window.innerWidth <= 860) {
-        e.preventDefault();
-        closeSidebar();
-        const targetId = (link.getAttribute('href') || '').replace('#', '');
-        if (!targetId) return;
-        const targetEl = document.getElementById(targetId);
-        if (!targetEl) return;
-        // Short delay so drawer closes first, then scroll
-        setTimeout(() => {
-          const offset = 60; // mob topbar height
-          const top = targetEl.getBoundingClientRect().top + window.scrollY - offset;
-          window.scrollTo({ top, behavior: scrollStyle() });
-          targetEl.querySelector('.section-heading')?.focus({ preventScroll: true });
-          // Update pill active state
-          document.querySelectorAll('.msn-btn').forEach(b => {
-            b.classList.toggle('msn-active', b.dataset.sec === targetId);
-          });
-        }, 50);
-      }
-    });
-  });
-
-  // Close on Escape
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeSidebar();
-  });
-})();
 // Sponsor label: pin on click/tap (for mobile where hover doesn't work)
 (function(){
   document.querySelectorAll('.sponsor-item').forEach(function(item){
