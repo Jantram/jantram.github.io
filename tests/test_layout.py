@@ -4,7 +4,7 @@ import pytest
 from conftest import PAGES, SCREENS, SECTIONS, WIDE, settle, show
 
 # Runs in the page. Skips the sponsor strip, which is meant to run past the edge, and text only for screen readers.
-PROBLEMS = """async () => {
+PROBLEMS = r"""async () => {
   // Pictures further down load as you scroll, so ask for them now
   await Promise.all([...document.images].map(i => { i.loading = 'eager'; return i.decode().catch(() => {}); }));
   const out = [], W = document.documentElement.clientWidth;
@@ -33,6 +33,16 @@ PROBLEMS = """async () => {
       }
     }
   }
+  // Words must not break in the middle
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; n = walk.nextNode();) {
+    if (!n.parentElement.checkVisibility() || skip(n.parentElement) || n.parentElement.closest('script, style')) continue;
+    for (const m of n.data.matchAll(/[\p{L}\p{N}]+/gu)) {
+      const word = document.createRange(); word.setStart(n, m.index); word.setEnd(n, m.index + m[0].length);
+      const tops = new Set([...word.getClientRects()].map(b => Math.round(b.top)));
+      if (tops.size > 1) out.push('word is split over two lines: ' + m[0]);
+    }
+  }
   for (const i of document.images) if (seen(i) && !skip(i)) {
     if (!i.complete || !i.naturalWidth) out.push('picture did not load: ' + i.src);
   }
@@ -59,6 +69,17 @@ def test_home_page_fits(open_page, screen, theme):
     page = on(open_page, screen, color_scheme=theme)
     for section in SECTIONS:
         show(page, section)
+        assert page.evaluate(PROBLEMS) == [], section
+
+
+@pytest.mark.parametrize("screen", [s for s in SCREENS if not s.touch], ids=lambda s: s.name)
+@pytest.mark.parametrize("path", PAGES)
+def test_room_for_scrollbars(open_page, screen, path):
+    """On Windows, scrollbars take up space inside the page and the side panel."""
+    page = open_page(path, screen.width, screen.height, scrollbars=True)
+    for section in SECTIONS if path == "/" else [None]:
+        if section:
+            show(page, section)
         assert page.evaluate(PROBLEMS) == [], section
 
 

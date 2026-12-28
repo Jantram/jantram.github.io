@@ -79,13 +79,27 @@ def large_text_browser(browser):
     b.close()
 
 
+@pytest.fixture(scope="session")
+def scrollbar_browser(browser):
+    """A browser with visible scrollbars, as on Windows. Only Chromium can be started that way."""
+    if browser.browser_type.name != "chromium":
+        pytest.skip("needs Chromium")
+    b = browser.browser_type.launch(ignore_default_args=["--hide-scrollbars"])
+    yield b
+    b.close()
+
+
 @pytest.fixture
 def open_page(request, browser, base_url):
     """open_page("/join/", width=390, touch=True) returns a loaded page; script errors fail the test."""
     contexts, errors = [], []
 
-    def go(path="/", width=1280, height=800, touch=False, large_text=False, **settings):
-        chosen = request.getfixturevalue("large_text_browser") if large_text else browser
+    def go(path="/", width=1280, height=800, touch=False, large_text=False, scrollbars=False, **settings):
+        chosen = browser
+        if large_text:
+            chosen = request.getfixturevalue("large_text_browser")
+        if scrollbars:
+            chosen = request.getfixturevalue("scrollbar_browser")
         context = chosen.new_context(
             base_url=base_url, viewport={"width": width, "height": height}, has_touch=touch, **settings)
         context.route("**/*", lambda route: route.continue_()
