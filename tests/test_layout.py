@@ -4,7 +4,9 @@ import pytest
 from conftest import PAGES, SCREENS, SECTIONS, WIDE, settle, show
 
 # Runs in the page. Skips the sponsor strip, which is meant to run past the edge, and text only for screen readers.
-PROBLEMS = """() => {
+PROBLEMS = """async () => {
+  // Pictures further down load as you scroll, so ask for them now
+  await Promise.all([...document.images].map(i => { i.loading = 'eager'; return i.decode().catch(() => {}); }));
   const out = [], W = document.documentElement.clientWidth;
   const seen = e => { const s = getComputedStyle(e), b = e.getBoundingClientRect();
     return s.visibility !== 'hidden' && s.display !== 'none' && b.width > 1 && b.height > 1 && e.checkVisibility(); };
@@ -126,7 +128,8 @@ def test_turning_an_ipad_keeps_your_place(open_page, upright, sideways):
         page.set_viewport_size(dict(zip(("width", "height"), second)))
         settle(page)
         heading = page.locator("#students .section-heading")
-        assert heading.is_visible()
+        shown = [s for s in SECTIONS if page.locator(f"#{s}").is_visible()]
+        assert heading.is_visible(), f"{first} to {second} shows {shown}, scrolled to {page.evaluate('scrollY')}"
         assert 0 <= heading.bounding_box()["y"] < 200, "the section you were reading is still at the top"
         current = ".nav-link.active" if second[0] >= WIDE else ".msn-active"
         assert "Members" in page.locator(current).inner_text()

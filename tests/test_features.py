@@ -77,9 +77,10 @@ def test_sponsors_can_be_paused(open_page, device):
     page.mouse.move(2, 2)
 
     def moving():
+        page.wait_for_timeout(200)
         first = page.evaluate(place)
-        page.wait_for_timeout(500)
-        return page.evaluate(place) != first
+        page.wait_for_timeout(600)
+        return abs(page.evaluate(place) - first) > 2
 
     assert moving()
     button = page.locator(".marquee-toggle")
@@ -110,8 +111,8 @@ def test_contact_and_work_with_us(open_page):
     page = open_page("/")
     assert page.get_attribute("#contactTopbarLink", "href") == "mailto:ritesh@cse.iitkgp.ac.in"
     page.click(".topbar-link:has-text('Work with us')")
-    assert page.url.endswith("/agentic-ai-reliability/")
-    assert page.locator("h1").is_visible()
+    page.wait_for_url("**/agentic-ai-reliability/")
+    page.locator("h1").wait_for()
 
 
 def test_printing_includes_every_section(open_page):

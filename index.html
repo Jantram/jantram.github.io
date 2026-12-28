@@ -1745,12 +1745,11 @@ a.section-meta-link{display:inline-block;padding-top:3px}
 body{overflow-wrap:break-word}
 @media(max-width:53.75em){
   .news-item{grid-template-columns:minmax(0,1fr)}
-  .news-left{flex-wrap:wrap}
   .mob-topbar-title{font-size:min(1.1rem,7vw)}
   .pub-bar .section-meta{white-space:normal;flex-shrink:1}
 }
 @media(max-width:22em){.news-item{padding-inline:0.75rem}} /* keeps the date and its tag on one line */
-@media(max-width:19em){.intro-photo-wrap{float:none!important;margin-right:0!important}}
+@media(max-width:19em){.news-left{flex-wrap:wrap}.intro-photo-wrap{float:none!important;margin-right:0!important}}
 /* Keep the item you tab to clear of the bars at the top and bottom of the screen */
 .main a,.main button{scroll-margin:9rem 0 7rem}
 /* On paper: every section, without the menus and buttons */
@@ -2745,6 +2744,7 @@ document.querySelectorAll('.pub-btn').forEach(btn => {
   // Desktop nav is driven by click only (sections are toggled, not scrolled past).
 
   window.addEventListener('resize', onResize, { passive: true });
+  SMALL.addEventListener('change', onResize);
   window.addEventListener('scroll', updateMobActive, { passive: true });
 
   if (isMob()) {
