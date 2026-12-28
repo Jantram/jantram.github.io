@@ -981,7 +981,7 @@ button.scholar-link-btn{
   padding:2rem 0 1.5rem;
 }
 .pub-bar .pub-controls{padding:0}
-.pub-bar .section-meta{margin-left:0;text-align:left}
+.pub-bar .section-meta{margin-left:0;text-align:left;min-height:24px}
 .pub-controls{
   display:flex;align-items:center;gap:0.5rem;
   padding-top:2rem;padding-bottom:1.5rem;
@@ -2712,6 +2712,8 @@ document.querySelectorAll('.pub-btn').forEach(btn => {
   // ── Mobile: update pill active on scroll ──
   function updateMobActive() {
     if (!isMob()) return;
+    // While a tablet turns, Safari can report scrolling after the sections are already hidden
+    if (sections.some(sec => !sec.getClientRects().length)) return;
     const offset = 80;
     let current = sections[0].id;
     sections.forEach(sec => {

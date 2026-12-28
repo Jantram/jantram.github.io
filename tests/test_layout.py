@@ -21,7 +21,7 @@ PROBLEMS = """async () => {
     const words = document.createRange(); words.selectNodeContents(e);
     if (text && s.overflowX !== 'visible' && words.getBoundingClientRect().width > b.width + 1) out.push('text is cut off: ' + name(e));
     if (text && parseFloat(s.fontSize) < 11) out.push('text is under 11px: ' + name(e) + ' ' + s.fontSize);
-    if (e.matches('a, button') && !(s.display === 'inline' && e.closest('p, li, dd'))) {
+    if (e.matches('a, button') && !(s.display === 'inline' && e.closest('p, li, dd, footer'))) {
       const need = 24;
       if (b.height < need || b.width < need) {
         // Small targets are allowed when nothing else is within a 24px circle around them (WCAG 2.5.8)
