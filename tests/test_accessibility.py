@@ -66,14 +66,15 @@ def test_headings_stand_out_from_their_patterned_band(open_page, size, theme):
 
 
 @sizes
+@pytest.mark.parametrize("key", ["Tab", "Shift+Tab"])
 @pytest.mark.parametrize("path", PAGES)
-def test_keyboard_reaches_everything_and_shows_where_it_is(open_page, path, size):
+def test_keyboard_reaches_everything_and_shows_where_it_is(open_page, path, key, size):
     page = open_page(path, *size, reduced_motion="reduce")
     expected = page.evaluate("""[...document.querySelectorAll('a[href], button')].filter(e => {
       const s = getComputedStyle(e); return e.checkVisibility() && s.visibility !== 'hidden' && s.opacity !== '0'; }).length""")
     seen, hidden = set(), []
     for _ in range(expected + 25):
-        page.keyboard.press("Tab")
+        page.keyboard.press(key)
         page.wait_for_timeout(40)
         spot = page.evaluate("""() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => {
           const e = document.activeElement; if (e === document.body) return done(null);
