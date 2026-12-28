@@ -977,6 +977,17 @@ button.scholar-link-btn{
 .alumni-placement{font-size:0.75rem;color:var(--ink-3);font-style:italic}
 
 /* ─── PUBLICATIONS ─── */
+.pub-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:0.9rem 1.5rem;
+  margin-top:2rem;
+  padding:2rem 0 1.5rem;
+}
+.pub-bar .pub-controls{padding:0}
+.pub-bar .section-meta{margin-left:0;text-align:left}
 .pub-controls{
   display:flex;align-items:center;gap:0.5rem;
   padding-top:2rem;padding-bottom:1.5rem;
@@ -2160,15 +2171,17 @@ a.demo-link{border-bottom:1px solid currentColor}
     <section class="section" id="publications">
       <div class="section-header">
         <h2 class="section-heading" tabindex="-1">Selected Publications</h2>
-        <button id="scholarLink" data-href="https://scholar.google.com/citations?user=6FE__csAAAAJ&amp;hl=en" class="section-meta section-meta-link scholar-link-btn">Full list on Google Scholar <span aria-hidden="true">↗</span></button>
       </div>
       <div class="section-body">
 
-        <div class="pub-controls" style="margin-top:2rem;" role="group" aria-label="Filter publications by topic">
-          <button class="pub-btn active" aria-pressed="true" data-filter="all">All</button>
-          <button class="pub-btn" aria-pressed="false" data-filter="agent">Agentic AI</button>
-          <button class="pub-btn" aria-pressed="false" data-filter="llm">LLMs</button>
-          <button class="pub-btn" aria-pressed="false" data-filter="curation">Data</button>
+        <div class="pub-bar">
+          <div class="pub-controls" role="group" aria-label="Filter publications by topic">
+            <button class="pub-btn active" aria-pressed="true" data-filter="all">All</button>
+            <button class="pub-btn" aria-pressed="false" data-filter="agent">Agentic AI</button>
+            <button class="pub-btn" aria-pressed="false" data-filter="llm">LLMs</button>
+            <button class="pub-btn" aria-pressed="false" data-filter="curation">Data</button>
+          </div>
+          <button id="scholarLink" data-href="https://scholar.google.com/citations?user=6FE__csAAAAJ&amp;hl=en" class="section-meta section-meta-link scholar-link-btn">Full list on Google Scholar <span aria-hidden="true">↗</span></button>
         </div>
         <p class="sr-only" role="status" id="pubStatus"></p>
 
@@ -2279,40 +2292,6 @@ a.demo-link{border-bottom:1px solid currentColor}
                   <a class="demo-link" href="https://github.com/Jantram/kolkata-puja-mcp-server" aria-label="GitHub: Kolkata Durga Puja MCP Server">GitHub</a>
                   <a class="demo-link" href="https://medium.com/@amanbasu20/an-open-source-mcp-server-for-kolkata-durga-puja-festival-a-unesco-intangible-cultural-heritage-of-652b481303d8" aria-label="Blog: Kolkata Durga Puja MCP Server">Blog</a>
                 </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="demo-card demo-bg-agent">
-            <div class="demo-card-top">
-              <div class="demo-icon-wrap">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
-              </div>
-              <span class="demo-banner-label">Agentic AI</span>
-            </div>
-            <div class="demo-card-body">
-              <h3 class="demo-name">Local Explorer</h3>
-              <p class="demo-desc">See how a sandboxed local agent worked through a task. Upload its trace, then query the steps to find where it made decisions, called tools or backtracked.</p>
-              <div class="demo-footer">
-                <span class="demo-status ds-soon">Coming soon</span>
-                <button class="demo-link notify-me-btn" aria-label="Notify me about Local Explorer" data-mailto="mailto:ritesh@cse.iitkgp.ac.in" type="button">Notify me <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
-              </div>
-            </div>
-          </div>
-
-          <div class="demo-card demo-bg-agent">
-            <div class="demo-card-top">
-              <div class="demo-icon-wrap">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-              </div>
-              <span class="demo-banner-label">Agentic AI</span>
-            </div>
-            <div class="demo-card-body">
-              <h3 class="demo-name">AgentCascade</h3>
-              <p class="demo-desc">A playground for testing how robust the communication between agents is.</p>
-              <div class="demo-footer">
-                <span class="demo-status ds-soon">Coming soon</span>
-                <button class="demo-link notify-me-btn" aria-label="Notify me about AgentCascade" data-mailto="mailto:ritesh@cse.iitkgp.ac.in" type="button">Notify me <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
               </div>
             </div>
           </div>
