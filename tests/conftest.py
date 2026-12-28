@@ -113,9 +113,10 @@ def show(page, section):
 
 def settle(page):
     """Waits until scrolling and entrance animations have finished."""
-    page.wait_for_timeout(120)
+    page.evaluate("window._spot = null; window._still = 0")
     page.wait_for_function("""() => {
       const spot = [scrollY, document.getElementById('main-scroll')?.scrollTop || 0].join();
-      const still = spot === window._spot; window._spot = spot;
-      return still && !document.getAnimations().some(a => a.animationName === 'secSlideIn');
-    }""", polling=120)
+      window._still = spot === window._spot ? window._still + 1 : 0;
+      window._spot = spot;
+      return window._still >= 4 && !document.getAnimations().some(a => a.animationName === 'secSlideIn');
+    }""", polling=100)
