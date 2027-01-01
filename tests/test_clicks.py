@@ -9,8 +9,8 @@ from conftest import PAGES, SECTIONS, show
 LAPTOP, PHONE = {"width": 1440, "height": 900}, {"width": 390, "height": 844, "touch": True}
 MOTIONLESS = {"reduced_motion": "reduce"}
 
-# Areas that show a hand without being a link or button, and that answer every click (tested below)
-ANSWERS = "#logoFlipCard, #sponsorConfettiZone"
+# Shows a hand without being a link or button, and answers every click (tested below)
+ANSWERS = "#logoFlipCard"
 
 
 @pytest.mark.parametrize("motion", [{}, MOTIONLESS], ids=["motion", "less-motion"])
@@ -72,13 +72,24 @@ def test_logo_turns_on_every_click(open_page):
         page.wait_for_timeout(100)
 
 
-def test_sponsor_strip_answers_every_click(open_page):
+def test_sponsors_have_no_confetti(open_page):
     page = open_page(**LAPTOP)
     show(page, "sponsors")
-    for _ in range(3):
-        page.click("#sponsorConfettiZone")
-        page.wait_for_selector(".confetti-emoji", timeout=500, state="attached")
-        page.wait_for_function("!document.querySelector('.confetti-emoji')", timeout=5000)
+    page.click("#sponsorsHeader", position={"x": 500, "y": 20})
+    page.wait_for_timeout(300)
+    assert page.locator("canvas, .confetti-emoji").count() == 0
+
+
+def test_logo_sounds_are_short(open_page):
+    page = open_page(**LAPTOP)
+    page.evaluate("""() => { window.ends = [];
+      const note = proto => { const stop = proto.stop; proto.stop = function (t) { ends.push(t - this.context.currentTime); return stop.call(this, t); }; };
+      note(AudioScheduledSourceNode.prototype); }""")
+    page.click("#logoFlipCard")
+    page.wait_for_selector("#logoFlipCard.flipping-back", timeout=5000)
+    page.wait_for_selector("#logoFlipCard:not(.flipped):not(.flipping-back)", timeout=8000)
+    ends = page.evaluate("ends")
+    assert len(ends) >= 8 and max(ends) <= 0.7, ends
 
 
 @pytest.mark.parametrize("section", ["publications", "demos", "students", "sponsors"])
