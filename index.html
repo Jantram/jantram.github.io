@@ -696,6 +696,8 @@ button.scholar-link-btn{
   overflow:visible;
 }
 
+@media (max-width:53.75em),(prefers-reduced-motion:reduce){#sponsorConfettiZone{cursor:default}}
+
 .confetti-emoji{
   position:absolute;
   font-size:1.1rem;
@@ -732,6 +734,8 @@ button.scholar-link-btn{
 }
 .cookie-note{padding:0.75rem 1.25rem;text-align:center;font-size:0.75rem;color:var(--ink-3)}
 @media(max-width:53.75em){.cookie-note{padding-bottom:7.5rem}}
+.section-footer-link{display:flex;align-items:center;gap:0.6rem;min-height:24px;text-decoration:none}
+.section-footer-link:hover .section-footer-text{text-decoration:underline;text-underline-offset:3px}
 .section-footer-logo{
   width:20px;
   height:20px;
@@ -776,7 +780,10 @@ button.scholar-link-btn{
   transition:transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
-.news-item:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(30,30,36,0.12)}
+/* Only cards that open something lift, and then the whole card is the link */
+.news-item:has(a):hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(30,30,36,0.12)}
+.news-item{position:relative}
+.news-item .news-body a::after{content:'';position:absolute;inset:0;border-radius:14px}
 
 .news-item:has(.b-new){border-left-color:var(--rose)}
 .news-item:has(.b-talk){border-left-color:var(--sage)}
@@ -886,20 +893,6 @@ button.scholar-link-btn{
   overflow:hidden;
 }
 
-.student-card::before{
-  content:'';
-  position:absolute;
-  left:0;top:0;bottom:0;
-  width:4px;
-  background:var(--blue-mid);
-  transform:scaleY(0);
-  transform-origin:bottom;
-  transition:transform 0.22s ease;
-}
-
-.student-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(30,30,36,0.12)}
-.student-card:hover::before{transform:scaleY(1)}
-
 .student-initials{
   width:38px;height:38px;
   border-radius:50%;
@@ -939,16 +932,9 @@ button.scholar-link-btn{
 
 .student-tags{display:flex;flex-wrap:wrap;gap:0.35rem}
 
-.stag{
-  font-size:0.65rem;
-  font-weight:700;
-  letter-spacing:0.04em;
-  padding:0.22rem 0.6rem;
-  border-radius:20px;
-  background:var(--blue-lt);
-  color:var(--blue);
-  border:none;
-}
+/* Plain text: as colored pills these looked like buttons */
+.stag{font-size:0.72rem;color:var(--ink-3)}
+.stag + .stag::before{content:'·';margin-right:0.35rem}
 
 /* Alumni */
 .alumni-block{padding-top:2rem;border-top:1px solid var(--rule);margin-top:2.5rem}
@@ -966,7 +952,6 @@ button.scholar-link-btn{
   box-shadow:0 1px 3px rgba(30,30,36,0.06);
   transition:transform 0.16s ease, box-shadow 0.16s ease;
 }
-.alumni-item:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(30,30,36,0.1)}
 .alumni-name{font-weight:700;color:var(--ink)}
 .alumni-placement{font-size:0.75rem;color:var(--ink-3);font-style:italic}
 
@@ -1025,7 +1010,8 @@ button.scholar-link-btn{
 
 .pub-item > div{min-width:0}
 
-.pub-item:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(30,30,36,0.12)}
+.pub-title a{display:inline-block;padding:2px 0;margin:-2px 0;color:inherit;text-decoration:none}
+.pub-title a:hover,.pub-title a:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .pub-item[data-hidden]{display:none}
 
 .pub-year{
@@ -1555,6 +1541,11 @@ button.scholar-link-btn{
 .demo-link:hover{color:var(--ink)}
 a.demo-link{border-bottom:1px solid currentColor}
 .demo-links{display:flex;flex-wrap:wrap;gap:0.3rem 0.9rem}
+/* The whole card opens its first link; other links stay clickable on top */
+.demo-card .demo-card-body{position:static}
+.demo-card::after{pointer-events:none}
+.demo-link:first-child::after{content:'';position:absolute;inset:0;border-radius:16px}
+.demo-link + .demo-link{position:relative;z-index:1}
 .demo-footer{flex-wrap:wrap}
 .news-body a{color:var(--blue)}
 .demo-link svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -1610,6 +1601,10 @@ a.demo-link{border-bottom:1px solid currentColor}
     letter-spacing:0.18em;
     text-transform:uppercase;
     color:var(--ink);
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    min-height:44px;
   }
   .mob-topbar-logo{
     display:flex;
@@ -1711,7 +1706,6 @@ a.demo-link{border-bottom:1px solid currentColor}
 }
 
 @media(prefers-reduced-motion:reduce){
-  .student-card::before,.student-card{transition:none}
   .sponsor-track{animation:none}
   .sponsor-item{animation:none}
   .marquee-toggle{display:none!important}
@@ -1791,11 +1785,8 @@ body{overflow-wrap:break-word}
   .pub-item,
   .demo-card,
   .alumni-item{background:var(--bg-2);box-shadow:0 1px 4px rgba(0,0,0,0.35)}
-  .news-item:hover,
-  .student-card:hover,
-  .pub-item:hover,
-  .demo-card:hover,
-  .alumni-item:hover{box-shadow:0 10px 28px rgba(0,0,0,0.5)}
+  .news-item:has(a):hover,
+  .demo-card:hover{box-shadow:0 10px 28px rgba(0,0,0,0.5)}
   .section-header{
     background:
       repeating-linear-gradient( 45deg, rgba(91,127,166,0.07) 0, rgba(91,127,166,0.07) 1px, transparent 0, transparent 50%),
@@ -1861,7 +1852,6 @@ body{overflow-wrap:break-word}
   .tag-blue{background:var(--blue-lt);color:var(--blue)}
   .tag-sage{background:var(--sage-lt);color:var(--sage)}
   .tag-amber{background:var(--amber-lt);color:var(--amber)}
-  .stag{background:var(--blue-lt);color:var(--blue)}
   .ds-live{background:#0d2218;color:#5ec48a}
   .ds-beta{background:var(--blue-lt);color:var(--blue)}
   .ds-soon{background:var(--bg);color:var(--ink-3);border-color:var(--rule)}
@@ -2053,7 +2043,7 @@ body{overflow-wrap:break-word}
   <!-- ── SIDEBAR ── -->
   <!-- Mobile top bar -->
   <header class="mob-topbar">
-    <span class="mob-topbar-title">Jantram</span>
+    <a class="mob-topbar-title home-link" href="#about" aria-label="Jantram, back to the top">Jantram</a>
     <div class="mob-topbar-actions">
       <a href="https://github.com/Jantram" class="mob-topbar-link" aria-label="GitHub">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
@@ -2205,7 +2195,7 @@ body{overflow-wrap:break-word}
          <div class="pub-item" data-topics="agent curation">
             <div class="pub-year pub-year-2026">2026</div>
             <div>
-              <h3 class="pub-title">Multimodal Policy Internalization for Conversational Agents</h3>
+              <h3 class="pub-title"><a href="https://doi.org/10.48550/arXiv.2510.09474">Multimodal Policy Internalization for Conversational Agents</a></h3>
               <p class="pub-authors">Z. Wang, J. Liu, A. Fazel, <strong>R. Sarkhel</strong>, X. Fan, X. Li, C. Guo, H. Ji, R. Sarikaya</p>
               <p class="pub-venue"><a href="https://iclr.cc/Conferences/2026" target="_blank" rel="noopener">ICLR 2026</a></p>
               <div class="pub-links">
@@ -2219,7 +2209,7 @@ body{overflow-wrap:break-word}
           <div class="pub-item" data-topics="llm curation">
             <div class="pub-year pub-year-2025">2025</div>
             <div>
-              <h3 class="pub-title">Train a Unified Multimodal Data Quality Classifier with Synthetic Data</h3>
+              <h3 class="pub-title"><a href="https://doi.org/10.18653/v1/2025.findings-emnlp.104">Train a Unified Multimodal Data Quality Classifier with Synthetic Data</a></h3>
               <p class="pub-authors">W. Wang, R. Lin, S. Li, C. Lockard, <strong>R. Sarkhel</strong>, S. Lokegaonkar, J. Shang, X. Yan, N. Zalmout, X. Li</p>
               <p class="pub-venue"><a href="https://2025.emnlp.org" target="_blank" rel="noopener">EMNLP (Findings) 2025</a></p>
               <div class="pub-links">
@@ -2233,7 +2223,7 @@ body{overflow-wrap:break-word}
           <div class="pub-item" data-topics="llm agent curation">
             <div class="pub-year pub-year-2025">2025</div>
             <div>
-              <h3 class="pub-title">DocTalk: Scalable Graph-based Dialogue Synthesis for Enhancing LLM Conversational Capabilities</h3>
+              <h3 class="pub-title"><a href="https://aclanthology.org/2025.sigdial-1.53/">DocTalk: Scalable Graph-based Dialogue Synthesis for Enhancing LLM Conversational Capabilities</a></h3>
               <p class="pub-authors">J. Y. Lee, H. Bonab, N. Zalmout, M. Zeng, S. Lokegaonkar, C. Lockard, B. Huang, <strong>R. Sarkhel</strong>, H. Wang</p>
               <p class="pub-venue"><a href="https://2025.sigdial.org" target="_blank" rel="noopener">SIGDIAL 2025</a></p>
               <div class="pub-links">
@@ -2247,7 +2237,7 @@ body{overflow-wrap:break-word}
           <div class="pub-item" data-topics="llm curation">
             <div class="pub-year pub-year-2024">2024</div>
             <div>
-              <h3 class="pub-title">Shopping MMLU: A Massive Multi-Task Online Shopping Benchmark for Large Language Models</h3>
+              <h3 class="pub-title"><a href="http://papers.nips.cc/paper_files/paper/2024/hash/2049d75dd13db049897562bcf7d59da8-Abstract-Datasets_and_Benchmarks_Track.html">Shopping MMLU: A Massive Multi-Task Online Shopping Benchmark for Large Language Models</a></h3>
               <p class="pub-authors">Y. Jin, Z. Li, C. Zhang, T. Cao, Y. Gao, P. Jayarao, M. Li, X. Liu, <strong>R. Sarkhel</strong>, X. Tang, et al.</p>
               <p class="pub-venue"><a href="https://neurips.cc/Conferences/2024" target="_blank" rel="noopener">NeurIPS 2024</a></p>
               <div class="pub-links">
@@ -2261,7 +2251,7 @@ body{overflow-wrap:break-word}
           <div class="pub-item" data-topics="curation">
             <div class="pub-year pub-year-2023">2023</div>
             <div>
-              <h3 class="pub-title">Self-training for Label-Efficient Information Extraction from Semi-Structured Web-Pages</h3>
+              <h3 class="pub-title"><a href="https://www.amazon.science/publications/self-training-for-label-efficient-information-extraction-from-semi-structured-web-pages">Self-training for Label-Efficient Information Extraction from Semi-Structured Web-Pages</a></h3>
               <p class="pub-authors"><strong>R. Sarkhel</strong>, B. Huang, C. Lockard, P. Shiralkar</p>
               <p class="pub-venue"><a href="https://vldb.org/2023" target="_blank" rel="noopener">VLDB 2023</a></p>
               <div class="pub-links">
@@ -2275,10 +2265,10 @@ body{overflow-wrap:break-word}
         </div>
       </div>
       <div class="section-footer">
-        <div class="section-footer-logo">
-          <img src="images/jantram-icon.png" width="239" height="239" loading="lazy" decoding="async" alt=""/>
-        </div>
-        <p class="section-footer-text"><strong>Jantram</strong> &nbsp;&middot;&nbsp; IIT Kharagpur</p>
+        <a class="section-footer-link home-link" href="#about">
+          <span class="section-footer-logo"><img src="images/jantram-icon.png" width="239" height="239" loading="lazy" decoding="async" alt=""/></span>
+          <span class="section-footer-text"><strong>Jantram</strong> &nbsp;&middot;&nbsp; IIT Kharagpur</span>
+        </a>
       </div>
     </section>
 	
@@ -2314,10 +2304,10 @@ body{overflow-wrap:break-word}
         </div>
       </div>
       <div class="section-footer">
-        <div class="section-footer-logo">
-          <img src="images/jantram-icon.png" width="239" height="239" loading="lazy" decoding="async" alt=""/>
-        </div>
-        <p class="section-footer-text"><strong>Jantram</strong> &nbsp;&middot;&nbsp; IIT Kharagpur</p>
+        <a class="section-footer-link home-link" href="#about">
+          <span class="section-footer-logo"><img src="images/jantram-icon.png" width="239" height="239" loading="lazy" decoding="async" alt=""/></span>
+          <span class="section-footer-text"><strong>Jantram</strong> &nbsp;&middot;&nbsp; IIT Kharagpur</span>
+        </a>
       </div>
     </section>
 
@@ -2363,10 +2353,10 @@ body{overflow-wrap:break-word}
         </div>
       </div>
       <div class="section-footer">
-        <div class="section-footer-logo">
-          <img src="images/jantram-icon.png" width="239" height="239" loading="lazy" decoding="async" alt=""/>
-        </div>
-        <p class="section-footer-text"><strong>Jantram</strong> &nbsp;&middot;&nbsp; IIT Kharagpur</p>
+        <a class="section-footer-link home-link" href="#about">
+          <span class="section-footer-logo"><img src="images/jantram-icon.png" width="239" height="239" loading="lazy" decoding="async" alt=""/></span>
+          <span class="section-footer-text"><strong>Jantram</strong> &nbsp;&middot;&nbsp; IIT Kharagpur</span>
+        </a>
       </div>
     </section>
 
@@ -2400,10 +2390,10 @@ body{overflow-wrap:break-word}
         <button class="marquee-toggle" type="button">Pause movement</button>
       </div>
       <div class="section-footer">
-        <div class="section-footer-logo">
-          <img src="images/jantram-icon.png" width="239" height="239" loading="lazy" decoding="async" alt=""/>
-        </div>
-        <p class="section-footer-text"><strong>Jantram</strong> &nbsp;&middot;&nbsp; IIT Kharagpur</p>
+        <a class="section-footer-link home-link" href="#about">
+          <span class="section-footer-logo"><img src="images/jantram-icon.png" width="239" height="239" loading="lazy" decoding="async" alt=""/></span>
+          <span class="section-footer-text"><strong>Jantram</strong> &nbsp;&middot;&nbsp; IIT Kharagpur</span>
+        </a>
       </div>
     </section>
 
@@ -2627,16 +2617,15 @@ document.querySelectorAll('.pub-btn').forEach(btn => {
     });
   });
 
-  // ── Wire topbar favicon to navigate to About Us on desktop ──
-  const topbarFaviconLink = document.getElementById('topbarFavicon');
-  if (topbarFaviconLink) {
-    topbarFaviconLink.addEventListener('click', e => {
-      if (!isMob()) {
-        e.preventDefault();
-        openSection('about');
-      }
+  // ── The Jantram name, in the bars and under each section, leads home ──
+  document.querySelectorAll('#topbarFavicon, .home-link').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      if (!isMob()) return openSection('about');
+      window.scrollTo({ top: 0, behavior: scrollStyle() });
+      document.querySelector('#about .section-heading')?.focus({ preventScroll: true });
     });
-  }
+  });
 
   // ── Default: show only the intro section on desktop ──
   if (!isMob() && sections.length) {
@@ -2795,15 +2784,17 @@ if (backToTop) {
   });
 }
 
-// ─── LOGO FLIP ON CLICK (low probability) ───
+// ─── LOGO FLIP ON CLICK ───
 (function() {
   const card = document.getElementById('logoFlipCard');
   if (!card) return;
 
-  const FLIP_CHANCE = 0.2; // 20% chance per click
   let isFlipping = false;
 
-  card.style.cursor = 'pointer';
+  // Without motion the logo does nothing, so it should not look clickable
+  const showCursor = () => { card.style.cursor = LESS_MOTION.matches ? 'default' : 'pointer'; };
+  showCursor();
+  LESS_MOTION.addEventListener('change', showCursor);
 
   function playWhoosh() {
     // Quiet musical bell sound
@@ -3076,7 +3067,7 @@ function playSoftWhoosh() {
 
   card.addEventListener('click', () => {
     if (isFlipping || LESS_MOTION.matches) return;
-    if (Math.random() < FLIP_CHANCE) doFlip();
+    doFlip();
   });
 })();
 
@@ -3141,7 +3132,6 @@ function playSoftWhoosh() {
   if(!zone || !header) return;
 
   var EMOJIS = ['🎉','✨','🎊','💫','⭐','🌟','🎈','💥'];
-  var TRIGGER_CHANCE = 0.12; // ~12% chance per click on the header
 
   function popEmoji(x, y){
     var el = document.createElement('span');
@@ -3172,7 +3162,6 @@ function playSoftWhoosh() {
     // Skip if click was on the gratitude button itself
     if(e.target.closest('#sponsorGratitudeBtn')) return;
     if(window.innerWidth <= 860 || LESS_MOTION.matches) return;
-    if(Math.random() > TRIGGER_CHANCE) return;
 
     // Burst at a random spot within the zone
     var rect = zone.getBoundingClientRect();
@@ -3519,5 +3508,6 @@ function playSoftWhoosh() {
   });
 })();
 </script>
+<script src="/mail.js" defer></script>
 </body>
 </html>
